@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Tool Stack & Learning Infographic · Jess Boyd</title>
+<style>
+:root{--navy:#1B2550;--ink:#1E2333;--muted:#5B6275;--line:#E3E1DA;--bg:#F7F6F2;--pink:#E9799F;--teal:#17706E}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);width:1080px}
+.page{width:1080px;padding:28px 28px 22px;background:#fff}
+h1,h2,h3,p{margin:0}
+/* header */
+.hdr{display:grid;grid-template-columns:1fr 230px;gap:18px;margin-bottom:18px}
+.hl{border-left:10px solid var(--pink);padding:2px 0 2px 20px}
+.eb{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy)}
+h1{font-size:50px;font-weight:900;letter-spacing:-1.2px;color:var(--navy);line-height:1.02;margin:8px 0 8px}
+h1 span{color:var(--pink)}
+.sub{font-size:17px;color:var(--muted);max-width:640px}
+.badge{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);padding-left:34px;display:flex;flex-direction:column;justify-content:center}
+.badge b{font-size:64px;line-height:.9;font-weight:900}
+.badge span{font-size:16px;font-weight:700}
+.badge small{display:block;border-top:1px solid rgba(255,255,255,.3);margin-top:10px;padding-top:8px;font-size:13px;color:#C5CBE6}
+/* section titles */
+.st{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.st h2{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-.3px}
+.st span{font-size:14px;color:var(--muted)}
+/* arc */
+.arc{background:var(--bg);border-radius:18px;padding:18px 18px 16px;margin-bottom:18px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.stages::before{content:"";position:absolute;left:24px;right:24px;top:17px;height:4px;border-radius:4px;background:linear-gradient(90deg,#E9799F,#3AA6CF,#7D6FD6,#58A55C)}
+.stages::after{content:"";position:absolute;right:14px;top:11px;border-left:14px solid #58A55C;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.stage{position:relative;padding-top:46px}
+.stage .dot{position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--sc);display:grid;place-items:center;font-weight:900;color:var(--sc);font-size:17px}
+.s0{--sc:#E9799F}.s1{--sc:#3AA6CF}.s2{--sc:#7D6FD6}.s3{--sc:#58A55C}
+.sw{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--sc)}
+.stage b{display:block;font-size:19px;color:var(--navy);margin:3px 0 5px;line-height:1.2}
+.stage p{font-size:13.5px;line-height:1.42;color:var(--muted)}
+/* tools */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.tool{display:grid;grid-template-columns:150px 1fr;border-radius:16px;overflow:hidden;background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--c)}
+.thumb{background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tbody{padding:12px 14px 12px}
+.thead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--soft);color:var(--c);display:grid;place-items:center;flex:none}
+.thead b{display:block;font-size:18px;color:var(--navy);line-height:1.1}
+.tm{font-size:12px;color:var(--muted);font-weight:600}
+.fav{margin-left:auto;font-size:11px;font-weight:800;color:#9A6A00;background:#FFF1C9;padding:3px 8px;border-radius:999px;white-space:nowrap;align-self:flex-start}
+.made{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.35}
+.row{display:grid;grid-template-columns:20px 1fr;gap:6px;font-size:13px;line-height:1.38;margin-top:5px;color:#333a4d}
+.row .b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:1px}
+.best .b{background:#2E9B63}.short .b{background:#D0485A}
+.row b{color:var(--ink)}
+/* takeaways */
+.tks{background:var(--navy);border-radius:18px;padding:18px;color:#fff;margin-bottom:14px}
+.tks .st h2{color:#fff}.tks .st span{color:#AEB6DA}
+.tkg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tk{display:grid;grid-template-columns:46px 1fr;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.tki{width:46px;height:46px;border-radius:12px;background:var(--pink);display:grid;place-items:center;color:#fff}
+.tk b{font-size:18px;display:block;margin-bottom:3px}
+.tk p{font-size:13.5px;line-height:1.4;color:#D3D8EE}
+/* apply + closing */
+.apply{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center;background:#E3F1F0;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.apply h3{font-size:19px;color:var(--teal);font-weight:900;line-height:1.15}
+.apply h3 small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.apply ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apply li{background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--navy);border-left:4px solid var(--teal)}
+.close{background:var(--navy);color:#fff;border-radius:14px;padding:16px 22px;font-size:22px;font-weight:800;display:flex;align-items:center;gap:16px}
+.close i{width:26px;height:30px;background:#A8DBA0;transform:skewX(-18deg);flex:none}
+.close span{color:var(--pink)}
+.foot{font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between}
+</style></head>
+<body><div class="page">
+  <header class="hdr">
+    <div class="hl">
+      <span class="eb">Jess Boyd | Fall 2026 | Development with Digital Innovation</span>
+      <h1>From Prompting<br>to <span>Directing</span></h1>
+      <p class="sub">What testing 14 AI tools over 14 weeks taught me: where each tool shines, where it falls short, and how my approach to AI changed.</p>
+    </div>
+    <div class="badge"><b>14</b><span>AI tools tested</span><small>6 strongest highlighted below</small></div>
+  </header>
+
+  <section class="arc">
+    <div class="st"><h2>How my approach evolved</h2><span>From asking AI to make something, to directing it and judging the results</span></div>
+    <div class="stages">{{STAGES}}</div>
+  </section>
+
+  <section>
+    <div class="st"><h2>Six tools, compared</h2><span>What I made, what each tool does best, and where it fell short</span></div>
+    <div class="tools">{{TOOLS}}</div>
+  </section>
+
+  <section class="tks">
+    <div class="st"><h2>Three lessons I'm taking with me</h2><span>Lessons that held true across all 14 tools</span></div>
+    <div class="tkg">{{TAKEAWAYS}}</div>
+  </section>
+
+  <section class="apply">
+    <h3>Where I'll apply it<small>As a UX/UI designer</small></h3>
+    <ul>{{APPLY}}</ul>
+  </section>
+
+  <div class="close"><i></i><p>Generating something isn't the same as <span>knowing how to create something good.</span></p></div>
+  <div class="foot"><span>Source: my 14 Fall 2026 AI Journal entries and screenshots. All images are from my own explorations.</span><span>See all 14 tools in my AI Tool Explorer dashboard</span></div>
+</div></body></html>
