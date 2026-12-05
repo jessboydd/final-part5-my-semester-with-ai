@@ -58,8 +58,8 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 .disc p em{font-style:normal;font-weight:700;color:var(--navy)}
 .card{position:absolute;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);border:5px solid #fff}
 .card .in{width:100%;height:100%;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover;animation:kb var(--kd,8s) var(--d) linear both}
-.label{position:absolute;left:16px;bottom:16px;background:rgba(20,28,64,.9);color:#fff;font-size:19px;font-weight:800;padding:8px 16px;border-radius:999px}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.label{position:absolute;left:12px;bottom:12px;background:rgba(20,28,64,.9);color:#fff;font-size:19px;font-weight:800;padding:8px 16px;border-radius:999px}
 .label span{color:var(--pink)}
 
 /* ---------- scene 1: intro ---------- */
@@ -75,7 +75,7 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 .s2h{position:absolute;left:110px;top:170px}
 .s2h h2{font-size:72px;font-weight:900;letter-spacing:-2px}
 .s2h p{font-size:28px;color:#C9CFE8;margin-top:10px}
-.track{position:absolute;left:170px;right:170px;top:560px}
+.track{position:absolute;left:170px;right:170px;top:650px}
 .track .line{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--violet),var(--green));transform-origin:left;animation:draw 2.8s var(--d) var(--ease) both}
 .tdot{position:absolute;top:-17px;width:0;display:flex;flex-direction:column;align-items:center;animation:pop .5s var(--d) var(--ease) both}
 .tdot i{width:42px;height:42px;border-radius:50%;background:var(--navy2);border:8px solid var(--k);flex:none}
@@ -85,14 +85,14 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 .phase small{display:block;font-size:16px;letter-spacing:2px;color:var(--k);text-transform:uppercase;margin-bottom:4px}
 
 /* ---------- scene 4: dragons ---------- */
-.dgrid{position:absolute;left:860px;top:150px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.dg{position:relative;height:270px;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:pop .7s var(--d) var(--ease) both}
-.dg img{width:100%;height:100%;object-fit:cover}
+.dgrid{position:absolute;left:860px;top:140px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dg{position:relative;aspect-ratio:1.833;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:pop .7s var(--d) var(--ease) both}
+.dg img{width:100%;height:100%;object-fit:contain;display:block}
 .dg .dimmer{position:absolute;inset:0;background:var(--navy2);opacity:0;animation:fadeIn .7s var(--dd) ease both;animation-name:dimfade}
 @keyframes dimfade{from{opacity:0}to{opacity:.62}}
 .badge{position:absolute;right:16px;top:16px;background:var(--green);color:#fff;font-size:19px;font-weight:900;padding:9px 16px;border-radius:999px;animation:pop .6s var(--d) var(--ease) both}
-.napkin{left:860px;top:740px;width:560px;height:240px}
-.stamp{position:absolute;left:1470px;top:800px;font-size:30px;font-weight:900;color:#FF8FA3;border:5px solid #FF8FA3;border-radius:14px;padding:10px 20px;transform:rotate(-6deg);animation:pop .6s var(--d) var(--ease) both}
+.napkin{left:860px;top:710px;width:240px;height:286px}
+.stamp{position:absolute;left:1140px;top:820px;font-size:30px;font-weight:900;color:#FF8FA3;border:5px solid #FF8FA3;border-radius:14px;padding:10px 20px;transform:rotate(-6deg);animation:pop .6s var(--d) var(--ease) both}
 
 /* ---------- scene 5: control ---------- */
 .part{position:absolute;inset:0;animation:out .6s var(--o) ease both}
@@ -105,17 +105,22 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 .rail .f{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--violet);width:22%;animation:fill 1.4s var(--d) var(--ease) both}
 .rail .k{position:absolute;top:-9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:6px solid var(--violet);left:22%;animation:knob 1.4s var(--d) var(--ease) both}
 
+@keyframes ring{0%{opacity:0;transform:scale(1.15)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+.hl{position:absolute;pointer-events:none;z-index:4}
+.hl i{position:absolute;left:52%;top:7%;width:46%;height:52%;border:5px solid var(--pink);border-radius:12px;box-shadow:0 0 0 9999px rgba(20,28,64,0);animation:ring .7s var(--d) var(--ease) both}
+.hlcap{position:absolute;font-size:22px;font-weight:800;color:#fff;background:var(--pink);padding:10px 18px;border-radius:999px;white-space:nowrap}
 /* ---------- scene 6: everyday ---------- */
-.todo{position:absolute;left:860px;top:170px;width:500px;background:#fff;color:var(--navy);border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.todo{position:absolute;left:860px;top:170px;width:450px;background:#fff;color:var(--navy);border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .todo h4{font-size:19px;font-weight:900;letter-spacing:1.6px;color:var(--green);text-transform:uppercase}
 .todo h3{font-size:27px;margin:4px 0 16px}
 .todo li{list-style:none;display:flex;gap:14px;align-items:center;font-size:23px;font-weight:600;padding:11px 0;border-top:1px solid #EEE}
 .todo li i{flex:none;width:32px;height:32px;border-radius:9px;border:3px solid #B9BDCB;animation:tick .45s var(--d) ease both}
 .todo li span{animation:strike .4s var(--d) ease both}
-.syv{position:absolute;left:1400px;top:170px;width:420px}
+.syv{position:absolute;left:1350px;top:140px;width:490px}
+.syv .ph.dogp{width:250px;margin:0 auto}
 .syv .ph{position:relative;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .syv .ph img{width:100%;display:block}
-.syv .down{font-size:22px;font-weight:800;color:var(--teal);text-align:center;margin:14px 0}
+.syv .down{font-size:21px;font-weight:800;color:var(--teal);text-align:center;margin:10px 0}
 .syv .cap{font-size:18px;color:#C9CFE8;margin-top:10px;line-height:1.35}
 .syv .cap b{color:#fff}
 
@@ -168,9 +173,9 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
     <p class="sub fu" style="--d:9.9s">A pop-punk song, a medieval Cyclops comedy, and my dogs telling a joke.</p>
     <div class="disc fu" style="--d:13.3s"><small>DISCOVERY 01</small><b>Prompting is really creative direction.</b><p><em>“More words didn't necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p></div>
   </div>
-  <div class="card sl" style="--d:10.2s;--r:-3deg;left:860px;top:140px;width:620px;height:360px"><div class="in"><img src="{{suno}}" style="--d:10.2s"></div><div class="label"><span>Wk 2</span> · Suno song</div></div>
-  <div class="card sl" style="--d:10.8s;--r:2deg;left:1220px;top:390px;width:600px;height:340px"><div class="in"><img src="{{openart}}" style="--d:10.8s"></div><div class="label"><span>Wk 4</span> · OpenArt Cyclops scene</div></div>
-  <div class="card sl" style="--d:11.4s;--r:-2deg;left:900px;top:600px;width:420px;height:380px"><div class="in"><img src="{{obi}}" style="--d:11.4s;object-position:center 30%"></div><div class="label"><span>Wk 5</span> · Obi &amp; Penny in Hedra</div></div>
+  <div class="card sl" style="--d:10.2s;--r:-2deg;left:880px;top:530px;width:620px;height:415px"><div class="in"><img src="{{suno}}" style="--d:10.2s"></div><div class="label"><span>Wk 2</span> · Suno song</div></div>
+  <div class="card sl" style="--d:10.8s;--r:1deg;left:860px;top:150px;width:990px;height:333px"><div class="in"><img src="{{openart}}" style="--d:10.8s"></div><div class="label"><span>Wk 4</span> · OpenArt Cyclops scene</div></div>
+  <div class="card sl" style="--d:11.4s;--r:2deg;left:1540px;top:510px;width:310px;height:434px"><div class="in"><img src="{{obi}}"></div><div class="label"><span>Wk 5</span> · Obi &amp; Penny in Hedra</div></div>
 </div>
 
 <!-- SCENE 4 · 17.6–26s · Chapter 2 -->
@@ -200,14 +205,15 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
     <div class="disc fu" style="--d:33.0s"><small>DISCOVERY 03</small><b>The best tools let me make changes myself.</b><p><em>“Sometimes it's easier to just do something</em> than try to explain to AI what I want it to do.” — Astrocade, Week 12</p></div>
   </div>
   <div class="part" style="--o:30.3s">
-    <div class="card fi" style="--d:26.9s;left:860px;top:200px;width:420px;height:560px"><div class="in"><img src="{{linocut}}" style="--d:26.9s;--kd:5s"></div><div class="label">2D linocut-style art</div></div>
-    <div class="arrow" style="--d:27.7s;left:1310px;top:470px;width:110px"></div>
-    <div class="card wipe" style="--d:28.1s;left:1450px;top:200px;width:400px;height:560px"><div class="in"><img src="{{model3d}}" style="--d:28.1s;--kd:5s"></div><div class="label"><span>Wk 10</span> · MeshyAI 3D model</div></div>
+    <div class="card fi" style="--d:26.9s;left:860px;top:220px;width:390px;height:467px"><div class="in"><img src="{{linocut}}" style="--d:26.9s;--kd:5s"></div><div class="label">2D linocut-style art</div></div>
+    <div class="arrow" style="--d:27.7s;left:1280px;top:448px;width:90px"></div>
+    <div class="card wipe" style="--d:28.1s;left:1400px;top:220px;width:460px;height:467px"><div class="in"><img src="{{model3d}}" style="--d:28.1s;--kd:5s"></div><div class="label"><span>Wk 10</span> · MeshyAI 3D model</div></div>
   </div>
-  <div class="card sl" style="--d:30.6s;left:860px;top:200px;width:580px;height:560px"><div class="in"><img src="{{rosebud}}" style="--d:30.6s;--kd:5s"></div><div class="label"><span>Wk 11</span> · Rosebud</div></div>
-  <div class="vs pop" style="--d:31.2s;left:1400px;top:420px;z-index:3">Same<br>prompt</div>
-  <div class="card sl" style="--d:31.4s;left:1540px;top:150px;width:300px;height:610px"><div class="in"><img src="{{astro}}" style="--d:31.4s;--kd:5s"></div><div class="label"><span>Wk 12</span> · Astrocade</div></div>
-  <div class="slider fu" style="--d:31.9s;left:1420px;top:790px;width:420px"><b>Dragon speed</b><small>no re-prompting</small><div class="rail"><div class="f" style="--d:32.4s"></div><div class="k" style="--d:32.4s"></div></div></div>
+  <div class="card sl" style="--d:30.6s;left:860px;top:150px;width:620px;height:347px"><div class="in"><img src="{{rosebud}}" style="--d:30.6s;--kd:5s"></div><div class="label"><span>Wk 11</span> · Rosebud</div></div>
+  <div class="vs pop" style="--d:31.2s;left:1540px;top:290px;z-index:3">Same<br>prompt</div>
+  <div class="card sl" style="--d:31.4s;left:1230px;top:470px;width:620px;height:520px"><div class="in"><img src="{{astro}}" style="--d:31.4s;--kd:5s"></div><div class="label"><span>Wk 12</span> · Astrocade</div></div>
+  <div class="hl" style="--d:32.2s;left:1230px;top:470px;width:620px;height:520px"><i></i></div>
+  <div class="hlcap fu" style="--d:32.5s;left:860px;top:560px">Built-in sliders: speed, lives, air traffic →</div>
 </div>
 
 <!-- SCENE 6 · 35.6–42.2s · Chapter 4 -->
@@ -229,7 +235,7 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
     </ul>
   </div>
   <div class="syv">
-    <div class="ph fi" style="--d:37.4s"><img src="{{dog}}" style="height:250px;object-fit:cover;object-position:center 60%"></div>
+    <div class="ph dogp fi" style="--d:37.4s"><img src="{{dog}}"></div>
     <div class="down fi" style="--d:38.2s">↓ Share Your View matched it to ↓</div>
     <div class="ph wipeD" style="--d:38.5s"><img src="{{painting}}"></div>
     <p class="cap fi" style="--d:39.2s"><b>Dawn—Hunter with Dog</b>, Henri Joseph Harpignies, 1882</p>
