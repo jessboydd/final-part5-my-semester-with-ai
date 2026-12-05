@@ -64,7 +64,7 @@ def grid_card(t):
     bg, fg, lab = CAT[t["cat"]]
     fav = '<span class="tag">★ Favorite</span>' if t.get("fav") else ""
     name, pos = GRID_IMG[t["id"]]
-    src = crop("w12-astrocade-game", (.395, .07, .67, .93), 700) if name == "ASTRO" else img(name, 700)
+    src = crop("w12-astrocade-game", (.402, .085, .662, .918), 700) if name == "ASTRO" else img(name, 700)
     return f'''<article class="gc" style="--cc:{bg};--fg:{fg}">
   <div class="gc-img"><img src="{src}" style="object-position:{pos}" alt=""></div>
   <div class="sc-top"><span>Week {t["week"]}</span><span>{t["date"]}</span></div>
@@ -92,7 +92,7 @@ def build():
 </article>'''
     html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     html = (html.replace("{{FONTS}}", font_css()).replace("{{STACK}}", stack).replace("{{GRID}}", "".join(grid_card(T[k]) for k in ["notebooklm", "hedra", "firefly", "meshy", "astrocade", "goblin"])).replace("{{OPEN}}", open_card)
-                .replace("{{IMG_ROSEBUD}}", crop("w12-astrocade-game", (.395, .07, .67, .93), 700))
+                .replace("{{IMG_ROSEBUD}}", crop("w12-astrocade-game", (.402, .085, .662, .918), 700))
                 .replace("{{IMG_DRAGON}}", img("w09-firefly-dragon-2", 700))
                 .replace("{{IMG_DOGS}}", img("w05-hedra-obi-penny", 600)))
     out = os.path.join(HERE, "style-test.html")

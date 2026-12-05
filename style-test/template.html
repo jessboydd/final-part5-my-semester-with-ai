@@ -18,6 +18,7 @@ p{margin:0}
 .nav ul{list-style:none;margin:0;padding:6px;display:flex;gap:4px;background:var(--ink);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav a{display:block;color:#BDBAB3;text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px}
 .nav a.on{background:#fff;color:var(--ink)}
+.nav .sh{display:none}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding:44px 0 70px;align-items:end}
@@ -95,11 +96,47 @@ p{margin:0}
 .gc .sc-top,.gc h3,.gc p,.gc .sc-row{margin-left:10px;margin-right:6px}
 .gc h3{font-size:36px;font-weight:600;letter-spacing:-1.4px;line-height:1;margin-top:4px;margin-bottom:8px}
 .gc p{font-size:16px;line-height:1.4;opacity:.9;margin-bottom:16px;flex:1}
+@media (max-width:760px){
+.wrap{padding:0 18px}
+.meta{font-size:13px}.meta span:nth-child(2){display:none}
+.nav{position:fixed;left:12px;right:12px;bottom:14px;margin:0;z-index:20}
+.nav ul{width:100%;justify-content:space-between;padding:5px}.nav a{font-size:13px;padding:10px 9px}
+.nav .lg{display:none}.nav .sh{display:inline}
+.hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}
+.hero h1{font-size:64px;letter-spacing:-3px;line-height:.9}
+.hero h1 span{font-size:32px;letter-spacing:-1px;margin-top:14px}
+.hero .lede{font-size:17px;margin-top:18px}
+.btns{flex-wrap:wrap}.btn{flex:1;text-align:center;padding:14px 18px}
+.bento{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px;gap:10px}
+.b{border-radius:22px;padding:16px}
+.b-img,.b-pic{padding:0}
+.cap{left:8px;right:8px;bottom:8px;padding:8px 8px 8px 12px;border-radius:14px}.cap b{font-size:15px}.cap small{font-size:11px}.arr{width:30px;height:30px}
+.b-img{grid-row:span 2}
+.b-orange{grid-column:auto}
+.b-orange .d{font-size:25px;letter-spacing:-1px}.b-orange small{font-size:12px}
+.b-orange .circ{width:100px;height:100px;right:-30px;top:-30px}.b-orange .half{display:none}
+.num{font-size:64px;letter-spacing:-3px}.l{font-size:14px}
+.sec-h{flex-direction:column;align-items:flex-start;gap:12px}
+.sec-h h2{font-size:48px;letter-spacing:-2.4px}
+.sec-h p{font-size:16px}
+.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 20px;padding:0 18px;scrollbar-width:none}
+.filters>*{flex:none}.search{flex:0 0 200px}
+.grid{grid-template-columns:1fr}
+.sc h3{font-size:32px}
+.open-head{flex-direction:column;align-items:flex-start;padding:22px}
+.open-head h3{font-size:44px;letter-spacing:-2px}
+.open-tags{flex-direction:row;flex-wrap:wrap;align-items:center}
+.open-body{grid-template-columns:1fr;grid-template-areas:"i" "t" "p";padding:18px}
+.pc{grid-template-columns:1fr}
+.ggrid{grid-template-columns:1fr;gap:14px}
+.gc-img{height:190px}
+.gc h3{font-size:32px}
+}
 </style>
 </head><body>
 <div class="wrap">
   <div class="meta"><span>Jess Boyd · UX / UI Design</span><span>Development with Digital Innovation</span><span>Fall 2026</span></div>
-  <nav class="nav"><ul><li><a class="on" href="#">Tools</a></li><li><a href="#">Timeline</a></li><li><a href="#">Projects</a></li><li><a href="#">Takeaways</a></li><li><a href="#">Looking Ahead</a></li></ul></nav>
+  <nav class="nav"><ul><li><a class="on" href="#">Tools</a></li><li><a href="#">Timeline</a></li><li><a href="#">Projects</a></li><li><a href="#">Takeaways</a></li><li><a href="#"><span class="lg">Looking Ahead</span><span class="sh">Ahead</span></a></li></ul></nav>
 
   <header class="hero">
     <div>
