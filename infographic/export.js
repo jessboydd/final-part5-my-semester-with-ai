@@ -6,7 +6,7 @@ const path = require('path');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: 3 });
   await p.goto('file://' + path.join(dir, 'infographic.html'));
-  await p.waitForTimeout(500);
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
   const h = await p.evaluate(() => document.querySelector('.page').scrollHeight);
   console.log('page height', h); await p.setViewportSize({ width: 1080, height: h });
   await p.screenshot({ path: path.join(dir, 'Jess-Boyd-AI-Tool-Stack-Infographic.png'), clip: { x: 0, y: 0, width: 1080, height: h } });
