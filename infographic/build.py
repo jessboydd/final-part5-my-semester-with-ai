@@ -31,10 +31,10 @@ SOFT = {"create": "#FBE3EC", "learn": "#DDF0F8", "organize": "#E2F2DF", "build":
 CATL = {"create": "Create", "learn": "Learn & Think", "organize": "Organize", "build": "Build & Discover"}
 
 STAGES = [
-    ("Weeks 2–5", "Make me something.", "Songs, videos, and talking dogs. Results improved when my brief got clearer, not longer."),
-    ("Weeks 6–9", "Is this actually good?", "Voice, scheduling, visuals, and art. Polished output still missed details only I would notice."),
-    ("Weeks 10–12", "Let me control it.", "3D models and games. The same prompt in two tools showed how much I value making changes myself."),
-    ("Weeks 13–15", "Help with real life.", "Research, to-do lists, and dinner. The most helpful tools took effort away instead of adding it."),
+    ("Weeks 2–5", "Making things for the first time", "Songs, videos, and talking dogs. Results improved when my brief got clearer, not longer."),
+    ("Weeks 6–9", "Testing AI against real work", "Voice, scheduling, visuals, and art. Polished output still missed details only I would notice."),
+    ("Weeks 10–12", "Building and comparing", "3D models and games. The same prompt in two tools showed how much I value making changes myself."),
+    ("Weeks 13–15", "AI for everyday life", "Research, to-do lists, and dinner. The most helpful tools took effort away instead of adding it."),
 ]
 
 TOOLS = [
