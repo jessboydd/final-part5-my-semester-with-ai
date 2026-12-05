@@ -5,6 +5,9 @@ All visuals are Jess Boyd's own journal screenshots. Text comes from the journal
 """
 import base64, io, os
 from PIL import Image
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dashboard"))
+from build import font_css  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(os.path.dirname(HERE), "assets", "journal-screenshots")
@@ -46,7 +49,7 @@ TOOLS = [("Suno", "c"), ("NotebookLM", "l"), ("OpenArt", "c"), ("Hedra", "c"), (
 
 
 def build():
-    html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("{{FONTS}}", font_css())
     for k, v in IMAGES.items():
         html = html.replace("{{%s}}" % k, v)
     # Scene 1: tool-name chips flying in

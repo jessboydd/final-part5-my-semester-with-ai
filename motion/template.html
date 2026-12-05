@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>My AI Journey in Motion · Jess Boyd</title>
 <style>
-:root{--navy:#1B2550;--navy2:#141C40;--pink:#E9799F;--blue:#3AA6CF;--green:#58A55C;--violet:#7D6FD6;--teal:#9FD8D5;--ease:cubic-bezier(.2,.8,.2,1)}
+{{FONTS}}
+:root{--bg:#F3F1EC;--ink:#141414;--muted:#6E6C68;--body:#3E3C39;--line:#D9D6CF;--pink:#FFA3E0;--yellow:#FFC845;--mint:#A6E8C8;
+--create:#FF5B37;--learn:#3D5AFE;--organize:#DDF247;--build:#C9B6FF;--green:#1F9D55;--red:#E5484D;--ease:cubic-bezier(.2,.8,.2,1);--d:Outfit,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy2)}
-body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;color:#fff;position:relative}
-.kc{--k:var(--pink)}.kl{--k:var(--blue)}.ko{--k:var(--green)}.kb{--k:var(--violet)}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased}
+b,h1,h2,h3,h4,.title,.tag{font-family:var(--d)}
+.kc{--k:var(--create);--kf:#fff;--pc:var(--pink)}.kl{--k:var(--learn);--kf:#fff;--pc:var(--yellow)}
+.ko{--k:var(--organize);--kf:var(--ink);--pc:var(--mint)}.kb{--k:var(--build);--kf:var(--ink);--pc:var(--build)}
 
 /* ---------- animation vocabulary (every element uses --d: absolute start time) ---------- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -13,20 +17,18 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 @keyframes slideL{from{opacity:0;transform:translateX(120px) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
 @keyframes slideR{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes panel{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes wipeD{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes dim{to{opacity:.28;filter:grayscale(1)}}
 @keyframes out{to{opacity:0;transform:translateY(-30px)}}
 @keyframes scene{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
 @keyframes sceneIn{0%{opacity:0}8%{opacity:1}100%{opacity:1}}
-@keyframes knob{0%{left:22%}100%{left:84%}}
-@keyframes fill{0%{width:22%}100%{width:84%}}
 @keyframes tick{0%{background:transparent;transform:scale(1)}60%{transform:scale(1.25)}100%{background:var(--green);border-color:var(--green);transform:scale(1)}}
-@keyframes strike{to{color:#8C93AE}}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(160px,-90px)}}
+@keyframes strike{to{color:#9A978F}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(200deg)}}
 @keyframes prog{from{width:0}to{width:100%}}
+@keyframes hlx{from{background-size:0 62%}to{background-size:100% 62%}}
 .fu{animation:fadeUp .9s var(--d) var(--ease) both}
 .fi{animation:fadeIn .9s var(--d) ease both}
 .sl{animation:slideL 1s var(--d) var(--ease) both}
@@ -37,104 +39,100 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 .scene{position:absolute;inset:0;animation:scene var(--len) var(--s) linear both}
 .scene.last{animation-name:sceneIn}
 
-/* ---------- persistent background + chrome ---------- */
-.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.45;animation:drift 50s 0s linear both}
-.b1{width:900px;height:900px;background:#2E3D8A;left:-200px;top:-300px}
-.b2{width:700px;height:700px;background:#5B2B57;right:-150px;bottom:-250px;animation-direction:reverse}
-.brand{position:absolute;left:72px;top:46px;font-size:20px;font-weight:700;color:#AEB6DA;letter-spacing:.3px;z-index:5}
-.brand b{color:#fff}.brand span{color:var(--pink)}
-.progress{position:absolute;left:72px;right:72px;bottom:46px;height:5px;background:rgba(255,255,255,.12);border-radius:5px;z-index:5}
-.progress i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--violet),var(--green));animation:prog 50s 0s linear both}
+/* ---------- persistent chrome ---------- */
+.blob{display:none}
+.brand{position:absolute;left:72px;right:72px;top:34px;font-size:19px;font-weight:500;color:var(--muted);z-index:5;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.brand b{color:var(--ink);font-weight:600}.brand span{color:var(--muted)}
+.progress{position:absolute;left:72px;right:72px;bottom:40px;height:8px;background:#E4E1DA;border-radius:8px;z-index:5;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:8px;background:var(--ink);animation:prog 50s 0s linear both}
 
-/* ---------- shared chapter layout ---------- */
-.left{position:absolute;left:110px;top:160px;width:640px}
-.tag{display:inline-block;font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--k);margin-bottom:18px}
-.title{font-size:74px;font-weight:900;line-height:1.02;letter-spacing:-2px}
-.sub{font-size:28px;line-height:1.4;color:#C9CFE8;margin-top:22px}
-.disc{margin-top:40px;background:#fff;color:var(--navy);border-radius:22px;padding:28px 30px;border-left:12px solid var(--k);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.disc small{display:block;font-size:17px;font-weight:900;letter-spacing:2.4px;color:var(--k);margin-bottom:8px}
-.disc b{display:block;font-size:34px;line-height:1.15;font-weight:900}
-.disc p{font-size:20px;line-height:1.4;color:#4A5168;margin-top:12px}
-.disc p em{font-style:normal;font-weight:700;color:var(--navy)}
-.card{position:absolute;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);border:5px solid #fff}
+/* ---------- shared chapter layout: colored panel ---------- */
+.left{position:absolute;left:72px;top:110px;width:730px;height:890px;padding:50px 50px;background:var(--pc);border-radius:44px;animation:panel .8s calc(var(--s) + .05s) var(--ease) both;overflow:hidden}
+.tag{display:inline-block;font-size:21px;font-weight:600;padding:7px 18px;border-radius:999px;background:var(--ink);color:#fff;margin-bottom:26px}
+.title{font-size:84px;font-weight:700;line-height:.92;letter-spacing:-4px}
+.sub{font-size:27px;line-height:1.4;color:#2B2A28;margin-top:24px}
+.disc{margin-top:36px;background:#fff;color:var(--ink);border-radius:28px;padding:26px 30px}
+.disc small{display:inline-block;font-family:var(--d);font-size:15px;font-weight:600;letter-spacing:1px;padding:4px 12px;border-radius:999px;background:var(--k);color:var(--kf);margin-bottom:12px}
+.disc b{display:block;font-size:34px;line-height:1.08;font-weight:600;letter-spacing:-1px}
+.disc p{font-size:20px;line-height:1.45;color:var(--body);margin-top:12px}
+.disc p em{font-style:normal;font-weight:600;color:var(--ink)}
+.card{position:absolute;border-radius:26px;overflow:hidden;background:#1a1a1a;box-shadow:0 24px 60px rgba(0,0,0,.16)}
 .card .in{width:100%;height:100%;overflow:hidden}
 .card img{width:100%;height:100%;object-fit:contain;display:block}
-.label{position:absolute;left:12px;bottom:12px;background:rgba(20,28,64,.9);color:#fff;font-size:19px;font-weight:800;padding:8px 16px;border-radius:999px}
+.label{position:absolute;left:14px;bottom:14px;background:rgba(20,20,20,.78);color:#fff;font-family:var(--d);font-size:19px;font-weight:600;padding:8px 16px;border-radius:999px}
 .label span{color:var(--pink)}
 
 /* ---------- scene 1: intro ---------- */
-.intro{position:absolute;left:0;right:0;top:250px;text-align:center}
-.intro .eb{font-size:24px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#AEB6DA}
-.intro h1{font-size:150px;font-weight:900;letter-spacing:-5px;line-height:1}
-.intro h1.p{color:var(--pink)}
-.intro p{font-size:32px;color:#C9CFE8;margin-top:26px}
-.chips{position:absolute;left:150px;right:150px;bottom:120px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.chip{font-size:22px;font-weight:800;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid var(--k);animation:pop .55s var(--d) var(--ease) both}
+.intro{position:absolute;left:110px;right:110px;top:180px}
+.intro .eb{font-family:var(--d);font-size:24px;font-weight:600;color:var(--muted)}
+.intro h1{font-size:190px;font-weight:700;letter-spacing:-9px;line-height:.96;margin-top:10px}
+.intro h1.p span{background:linear-gradient(var(--pink),var(--pink)) no-repeat left 70%/0 62%;padding:0 18px;margin-left:-18px;animation:hlx .8s 1.3s var(--ease) both}
+.intro h1.p{white-space:nowrap}
+.intro p{font-size:32px;color:var(--body);margin-top:30px}
+.shape1{position:absolute;right:120px;top:170px;width:330px;height:330px;border-radius:50%;background:var(--learn)}
+.shape2{position:absolute;right:300px;top:390px;width:180px;height:180px;border-radius:0 0 180px 0;background:var(--yellow)}
+.chips{position:absolute;left:110px;right:110px;bottom:110px;display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-family:var(--d);font-size:24px;font-weight:600;padding:12px 24px;border-radius:999px;background:var(--k);color:var(--kf);animation:pop .55s var(--d) var(--ease) both}
 
 /* ---------- scene 2: timeline ---------- */
-.s2h{position:absolute;left:110px;top:170px}
-.s2h h2{font-size:72px;font-weight:900;letter-spacing:-2px}
-.s2h p{font-size:28px;color:#C9CFE8;margin-top:10px}
-.track{position:absolute;left:170px;right:170px;top:650px}
-.track .line{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--violet),var(--green));transform-origin:left;animation:draw 2.8s var(--d) var(--ease) both}
-.tdot{position:absolute;top:-17px;width:0;display:flex;flex-direction:column;align-items:center;animation:pop .5s var(--d) var(--ease) both}
-.tdot i{width:42px;height:42px;border-radius:50%;background:var(--navy2);border:8px solid var(--k);flex:none}
-.tdot b{font-size:17px;color:#AEB6DA;margin-top:12px;white-space:nowrap}
-.tdot span{font-size:19px;font-weight:800;margin-top:2px;white-space:nowrap;width:120px;text-align:center;line-height:1.15;white-space:normal}
-.phase{position:absolute;top:-150px;text-align:center;font-size:25px;font-weight:800;border-bottom:4px solid var(--k);padding-bottom:10px}
-.phase small{display:block;font-size:16px;letter-spacing:2px;color:var(--k);text-transform:uppercase;margin-bottom:4px}
+.s2h{position:absolute;left:110px;top:130px}
+.s2h h2{font-size:96px;font-weight:700;letter-spacing:-4.5px;line-height:.95}
+.s2h p{font-size:28px;color:var(--body);margin-top:16px}
+.track{position:absolute;left:170px;right:170px;top:720px}
+.track .line{height:8px;border-radius:8px;background:var(--ink);transform-origin:left;animation:draw 2.8s var(--d) var(--ease) both}
+.tdot{position:absolute;top:-19px;width:0;display:flex;flex-direction:column;align-items:center;animation:pop .5s var(--d) var(--ease) both}
+.tdot i{width:46px;height:46px;border-radius:50%;background:var(--k);border:6px solid var(--ink);flex:none}
+.tdot b{font-size:17px;color:var(--muted);font-weight:500;margin-top:12px;white-space:nowrap}
+.tdot span{font-family:var(--d);font-size:19px;font-weight:600;margin-top:2px;width:120px;text-align:center;line-height:1.1}
+.phase{position:absolute;top:-200px;height:150px;padding:18px 20px;font-family:var(--d);font-size:24px;font-weight:600;line-height:1.08;letter-spacing:-.4px;background:var(--pc);border-radius:24px}
+.phase small{display:block;width:fit-content;font-size:14px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:10px;letter-spacing:0}
 
 /* ---------- scene 4: dragons ---------- */
-.dgrid{position:absolute;left:860px;top:140px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.dg{position:relative;aspect-ratio:1.833;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:pop .7s var(--d) var(--ease) both}
+.dgrid{position:absolute;left:860px;top:110px;width:990px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dg{position:relative;aspect-ratio:1.833;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.14);animation:pop .7s var(--d) var(--ease) both}
 .dg img{width:100%;height:100%;object-fit:contain;display:block}
-.dg .dimmer{position:absolute;inset:0;background:var(--navy2);opacity:0;animation:fadeIn .7s var(--dd) ease both;animation-name:dimfade}
-@keyframes dimfade{from{opacity:0}to{opacity:.62}}
-.badge{position:absolute;right:16px;top:16px;background:var(--green);color:#fff;font-size:19px;font-weight:900;padding:9px 16px;border-radius:999px;animation:pop .6s var(--d) var(--ease) both}
-.napkin{left:860px;top:710px;width:240px;height:286px}
-.stamp{position:absolute;left:1140px;top:820px;font-size:30px;font-weight:900;color:#FF8FA3;border:5px solid #FF8FA3;border-radius:14px;padding:10px 20px;transform:rotate(-6deg);animation:pop .6s var(--d) var(--ease) both}
+.dg .dimmer{position:absolute;inset:0;background:var(--bg);opacity:0;animation:dimfade .7s var(--dd) ease both}
+@keyframes dimfade{from{opacity:0}to{opacity:.66}}
+.badge{position:absolute;right:14px;top:14px;background:var(--green);color:#fff;font-family:var(--d);font-size:19px;font-weight:600;padding:9px 16px;border-radius:999px;animation:pop .6s var(--d) var(--ease) both}
+.napkin{left:860px;top:705px;width:240px;height:286px;background:#fff}
+.stamp{position:absolute;left:1150px;top:790px;font-family:var(--d);font-size:34px;font-weight:700;color:#fff;background:var(--red);border-radius:18px;padding:14px 24px;transform:rotate(-5deg);animation:pop .6s var(--d) var(--ease) both}
 
 /* ---------- scene 5: control ---------- */
 .part{position:absolute;inset:0;animation:out .6s var(--o) ease both}
-.arrow{position:absolute;height:10px;background:#fff;border-radius:10px;transform-origin:left;animation:draw .7s var(--d) var(--ease) both}
-.arrow::after{content:"";position:absolute;right:-6px;top:-13px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
-.vs{position:absolute;font-size:28px;font-weight:900;background:var(--pink);padding:14px 24px;border-radius:999px;text-align:center;line-height:1.1}
-.slider{position:absolute;background:#fff;color:var(--navy);border-radius:18px;padding:18px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.slider b{font-size:20px}.slider small{font-size:16px;color:#5B6275;margin-left:8px}
-.rail{position:relative;height:10px;background:#E3E1DA;border-radius:10px;margin-top:16px}
-.rail .f{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--violet);width:22%;animation:fill 1.4s var(--d) var(--ease) both}
-.rail .k{position:absolute;top:-9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:6px solid var(--violet);left:22%;animation:knob 1.4s var(--d) var(--ease) both}
-
+.arrow{position:absolute;height:10px;background:var(--ink);border-radius:10px;transform-origin:left;animation:draw .7s var(--d) var(--ease) both}
+.arrow::after{content:"";position:absolute;right:-6px;top:-13px;border-left:28px solid var(--ink);border-top:18px solid transparent;border-bottom:18px solid transparent}
+.vs{position:absolute;font-family:var(--d);font-size:28px;font-weight:700;background:var(--ink);color:#fff;padding:16px 26px;border-radius:999px;text-align:center;line-height:1.05}
 @keyframes ring{0%{opacity:0;transform:scale(1.15)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
 .hl{position:absolute;pointer-events:none;z-index:4}
-.hl i{position:absolute;left:52%;top:7%;width:46%;height:52%;border:5px solid var(--pink);border-radius:12px;box-shadow:0 0 0 9999px rgba(20,28,64,0);animation:ring .7s var(--d) var(--ease) both}
-.hlcap{position:absolute;font-size:22px;font-weight:800;color:#fff;background:var(--pink);padding:10px 18px;border-radius:999px;white-space:nowrap}
+.hl i{position:absolute;left:52%;top:7%;width:46%;height:52%;border:6px solid var(--create);border-radius:14px;animation:ring .7s var(--d) var(--ease) both}
+.hlcap{position:absolute;font-family:var(--d);font-size:22px;font-weight:600;color:#fff;background:var(--create);padding:11px 20px;border-radius:999px;white-space:nowrap}
+
 /* ---------- scene 6: everyday ---------- */
-.todo{position:absolute;left:860px;top:170px;width:450px;background:#fff;color:var(--navy);border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.todo h4{font-size:19px;font-weight:900;letter-spacing:1.6px;color:var(--green);text-transform:uppercase}
-.todo h3{font-size:27px;margin:4px 0 16px}
-.todo li{list-style:none;display:flex;gap:14px;align-items:center;font-size:23px;font-weight:600;padding:11px 0;border-top:1px solid #EEE}
-.todo li i{flex:none;width:32px;height:32px;border-radius:9px;border:3px solid #B9BDCB;animation:tick .45s var(--d) ease both}
+.todo{position:absolute;left:860px;top:150px;width:460px;background:#fff;color:var(--ink);border-radius:30px;padding:28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.todo h4{display:inline-block;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--organize)}
+.todo h3{font-size:30px;font-weight:600;letter-spacing:-.8px;margin:10px 0 14px}
+.todo li{list-style:none;display:flex;gap:14px;align-items:center;font-size:23px;font-weight:500;padding:12px 0;border-top:1.5px solid #EEECE6}
+.todo li i{flex:none;width:32px;height:32px;border-radius:10px;border:3px solid #C9C6BE;animation:tick .45s var(--d) ease both}
 .todo li span{animation:strike .4s var(--d) ease both}
-.syv{position:absolute;left:1350px;top:140px;width:490px}
+.syv{position:absolute;left:1360px;top:130px;width:490px}
 .syv .ph.dogp{width:250px;margin:0 auto}
-.syv .ph{position:relative;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.syv .ph{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.14)}
 .syv .ph img{width:100%;display:block}
-.syv .down{font-size:21px;font-weight:800;color:var(--teal);text-align:center;margin:10px 0}
-.syv .cap{font-size:18px;color:#C9CFE8;margin-top:10px;line-height:1.35}
-.syv .cap b{color:#fff}
+.syv .down{font-family:var(--d);font-size:21px;font-weight:600;text-align:center;margin:12px 0}
+.syv .cap{font-size:18px;color:var(--body);margin-top:10px;line-height:1.35}
+.syv .cap b{color:var(--ink);font-weight:600}
 
 /* ---------- scene 7: outro ---------- */
-.ahead{position:absolute;left:110px;top:200px;width:1700px}
-.ahead h2{font-size:66px;font-weight:900;letter-spacing:-1.5px;margin-bottom:40px}
-.ahead h2 span{color:var(--pink)}
-.ahead li{list-style:none;font-size:52px;font-weight:800;padding:18px 0 18px 70px;position:relative}
-.ahead li::before{content:"";position:absolute;left:0;top:34px;width:38px;height:12px;border-radius:6px;background:var(--teal)}
-.closing{position:absolute;left:0;right:0;top:300px;text-align:center}
-.closing p{font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1.1}
-.closing p.pk{color:var(--pink)}
-.closing .sig{font-size:28px;font-weight:700;color:#AEB6DA;margin-top:60px}
-.closing .sig b{color:#fff}
+.ahead{position:absolute;left:110px;top:150px;width:1700px}
+.ahead h2{font-size:84px;font-weight:700;letter-spacing:-4px;line-height:.95;margin-bottom:46px}
+.ahead h2 span{color:var(--muted)}
+.ahead ul{display:grid;gap:18px}
+.ahead li{list-style:none;font-family:var(--d);font-size:54px;font-weight:600;letter-spacing:-1.8px;padding:26px 40px;border-radius:32px;background:var(--c)}
+.closing{position:absolute;left:110px;right:110px;top:220px}
+.closing p{font-family:var(--d);font-size:96px;font-weight:700;letter-spacing:-4.5px;line-height:1.06;white-space:nowrap}
+.closing p.pk span{background:var(--pink);padding:0 14px;margin-left:-14px;border-radius:14px}
+.closing .sig{font-family:var(--d);font-size:28px;font-weight:500;color:var(--muted);margin-top:70px}
+.closing .sig b{color:var(--ink);font-weight:600}
 </style></head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
@@ -143,10 +141,11 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
 
 <!-- SCENE 1 · 0–4.6s · Intro -->
 <div class="scene" style="--s:0s;--len:4.6s">
+  <div class="shape1 pop" style="--d:.5s"></div><div class="shape2 pop" style="--d:.7s"></div>
   <div class="intro">
     <div class="eb fi" style="--d:.1s">Fall 2026 · Development with Digital Innovation</div>
     <h1 class="fu" style="--d:.3s">14 weeks.</h1>
-    <h1 class="fu p" style="--d:.8s">14 AI tools.</h1>
+    <h1 class="fu p" style="--d:.8s"><span>14 AI tools.</span></h1>
     <p class="fu" style="--d:1.5s">One semester of hands-on experiments, documented in my AI Journal.</p>
   </div>
   <div class="chips">{{CHIPS}}</div>
@@ -248,16 +247,16 @@ body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;co
     <div class="ahead">
       <h2 class="fu" style="--d:42.4s">Next: as a UX/UI designer, <span>I'll use AI to…</span></h2>
       <ul>
-        <li class="sr" style="--d:43.0s">Prototype earlier, not just faster.</li>
-        <li class="sr" style="--d:43.6s">Keep the creative direction my own.</li>
-        <li class="sr" style="--d:44.2s">Design for different levels of support.</li>
+        <li class="sr" style="--d:43.0s;--c:var(--pink)">Prototype earlier, not just faster.</li>
+        <li class="sr" style="--d:43.6s;--c:var(--yellow)">Keep the creative direction my own.</li>
+        <li class="sr" style="--d:44.2s;--c:var(--mint)">Design for different levels of support.</li>
       </ul>
     </div>
   </div>
   <div class="closing">
     <p class="fu" style="--d:46.4s">Generating something isn't the same</p>
     <p class="fu" style="--d:46.8s">as knowing how to</p>
-    <p class="fu pk" style="--d:47.2s">create something good.</p>
+    <p class="fu pk" style="--d:47.2s"><span>create something good.</span></p>
     <div class="sig fi" style="--d:48.0s"><b>Jess Boyd</b> · My Semester with AI · Fall 2026</div>
   </div>
 </div>
