@@ -125,8 +125,12 @@ def build():
         f'<span>{sum(1 for t in TOOLS if t["cat"] == k)}</span></button>' for k, v in CATEGORIES.items())
     takeaways = "".join(f'<div class="tk"><span class="tk-n">{t["n"]}</span><h3>{t["title"]}</h3><p>{t["text"]}</p><span class="tk-t">{t["tools"]}</span></div>' for t in TAKEAWAYS)
     apply = "".join(f'<div class="ap"><h4>{a}</h4><p>{b}</p></div>' for a, b in APPLY)
-    hero_imgs = "".join(f'<img src="{img(n, 520, 70)}" alt="" class="hs hs{i}">' for i, n in enumerate(
-        ["w11-rosebud-final", "w10-meshy-model", "w09-firefly-dragon-2", "w05-hedra-obi-penny", "w15-syv-dog-match3"]))
+    hero = [("w11-rosebud-final", "Wk 11", "Dragon Air game", "82% center"),
+            ("w09-firefly-dragon-2", "Wk 9", "Firefly art styles", "center"),
+            ("w05-hedra-obi-penny", "Wk 5", "Obi & Penny in Hedra", "center"),
+            ("w10-meshy-illustration", "Wk 10", "MeshyAI 2D \u2192 3D", "top")]
+    hero_imgs = "".join(f'<figure class="tile"><img src="{img(n, 640, 72)}" alt="{c}" style="object-position:{pos}">'
+                        f'<figcaption><span>{w}</span> \u00b7 {c}</figcaption></figure>' for n, w, c, pos in hero)
     out = (tpl.replace("{{FILTERS}}", filters)
               .replace("{{CARDS}}", "".join(tool_card(t) for t in TOOLS))
               .replace("{{TIMELINE}}", timeline())

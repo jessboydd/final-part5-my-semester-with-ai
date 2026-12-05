@@ -43,13 +43,11 @@ h1,h2,h3,h4{line-height:1.2;margin:0}
 .btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
 .btn.primary{background:var(--pink);color:#fff}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.collage{position:relative;height:380px}
-.hs{position:absolute;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:4px solid #fff;object-fit:cover}
-.hs0{width:62%;height:56%;left:0;top:4%;transform:rotate(-4deg)}
-.hs1{width:42%;height:52%;right:0;top:0;transform:rotate(5deg)}
-.hs2{width:44%;height:46%;left:8%;bottom:0;transform:rotate(3deg)}
-.hs3{width:38%;height:44%;right:4%;bottom:2%;transform:rotate(-5deg)}
-.hs4{width:30%;height:30%;left:40%;top:36%;transform:rotate(-1deg);z-index:2}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:400px}
+.tile{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#2A3670;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;left:10px;bottom:10px;background:rgba(27,37,80,.88);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.2px}
+.tile figcaption span{color:var(--pink)}
 
 /* sections */
 section{padding:72px 0}
@@ -293,7 +291,7 @@ dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border
       <div>
         <span class="kicker">Looking Ahead</span>
         <h2>How I'll use AI in UX/UI design</h2>
-        <p>I don't necessarily want AI to make everything easier for me. I want it to help me get ideas out of my head and in front of people sooner, while I keep the judgment and creative direction.</p>
+        <p>Based on what worked and what didn't this semester, these are the ways I see AI fitting into my work as a UX/UI designer.</p>
       </div>
     </div>
     <div class="aps">{{APPLY}}</div>
