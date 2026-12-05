@@ -1,0 +1,35 @@
+// Render motion.html frame-by-frame (deterministic) and encode to MP4 with ffmpeg.
+// Usage: node motion/render.js [--seconds 50] [--fps 30] [--stills 1,10,20]
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const path = require('path');
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') && a.push([v.slice(2), arr[i + 1]]), a), []));
+const SECONDS = +(args.seconds || 50), FPS = +(args.fps || 30);
+const HERE = __dirname;
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  await page.goto('file://' + path.join(HERE, 'motion.html'), { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const seek = ms => page.evaluate(t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }), ms);
+  if (args.stills) {
+    for (const s of args.stills.split(',')) {
+      await seek(+s * 1000);
+      await page.screenshot({ path: path.join(args.out || HERE, `still-${s}.jpg`), type: 'jpeg', quality: 85 });
+    }
+    await browser.close(); return;
+  }
+  const out = path.join(HERE, 'Jess-Boyd-AI-Journey-in-Motion.mp4');
+  const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const N = SECONDS * FPS;
+  for (let f = 0; f < N; f++) {
+    await seek(f * 1000 / FPS);
+    const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (f % 150 === 0) console.log(`frame ${f}/${N}`);
+  }
+  ff.stdin.end();
+  await new Promise(r => ff.on('close', r));
+  await browser.close();
+  console.log(out);
+})();

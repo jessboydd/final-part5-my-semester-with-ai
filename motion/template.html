@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>My AI Journey in Motion · Jess Boyd</title>
+<style>
+:root{--navy:#1B2550;--navy2:#141C40;--pink:#E9799F;--blue:#3AA6CF;--green:#58A55C;--violet:#7D6FD6;--teal:#9FD8D5;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy2)}
+body{font-family:Inter,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;color:#fff;position:relative}
+.kc{--k:var(--pink)}.kl{--k:var(--blue)}.ko{--k:var(--green)}.kb{--k:var(--violet)}
+
+/* ---------- animation vocabulary (every element uses --d: absolute start time) ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideL{from{opacity:0;transform:translateX(120px) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes slideR{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeD{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dim{to{opacity:.28;filter:grayscale(1)}}
+@keyframes out{to{opacity:0;transform:translateY(-30px)}}
+@keyframes scene{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+@keyframes sceneIn{0%{opacity:0}8%{opacity:1}100%{opacity:1}}
+@keyframes knob{0%{left:22%}100%{left:84%}}
+@keyframes fill{0%{width:22%}100%{width:84%}}
+@keyframes tick{0%{background:transparent;transform:scale(1)}60%{transform:scale(1.25)}100%{background:var(--green);border-color:var(--green);transform:scale(1)}}
+@keyframes strike{to{color:#8C93AE}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(160px,-90px)}}
+@keyframes prog{from{width:0}to{width:100%}}
+.fu{animation:fadeUp .9s var(--d) var(--ease) both}
+.fi{animation:fadeIn .9s var(--d) ease both}
+.sl{animation:slideL 1s var(--d) var(--ease) both}
+.sr{animation:slideR 1s var(--d) var(--ease) both}
+.pop{animation:pop .6s var(--d) var(--ease) both}
+.wipe{animation:wipe 1.1s var(--d) var(--ease) both}
+.wipeD{animation:wipeD 1.2s var(--d) var(--ease) both}
+.scene{position:absolute;inset:0;animation:scene var(--len) var(--s) linear both}
+.scene.last{animation-name:sceneIn}
+
+/* ---------- persistent background + chrome ---------- */
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.45;animation:drift 50s 0s linear both}
+.b1{width:900px;height:900px;background:#2E3D8A;left:-200px;top:-300px}
+.b2{width:700px;height:700px;background:#5B2B57;right:-150px;bottom:-250px;animation-direction:reverse}
+.brand{position:absolute;left:72px;top:46px;font-size:20px;font-weight:700;color:#AEB6DA;letter-spacing:.3px;z-index:5}
+.brand b{color:#fff}.brand span{color:var(--pink)}
+.progress{position:absolute;left:72px;right:72px;bottom:46px;height:5px;background:rgba(255,255,255,.12);border-radius:5px;z-index:5}
+.progress i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--violet),var(--green));animation:prog 50s 0s linear both}
+
+/* ---------- shared chapter layout ---------- */
+.left{position:absolute;left:110px;top:160px;width:640px}
+.tag{display:inline-block;font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--k);margin-bottom:18px}
+.title{font-size:74px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+.sub{font-size:28px;line-height:1.4;color:#C9CFE8;margin-top:22px}
+.disc{margin-top:40px;background:#fff;color:var(--navy);border-radius:22px;padding:28px 30px;border-left:12px solid var(--k);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.disc small{display:block;font-size:17px;font-weight:900;letter-spacing:2.4px;color:var(--k);margin-bottom:8px}
+.disc b{display:block;font-size:34px;line-height:1.15;font-weight:900}
+.disc p{font-size:20px;line-height:1.4;color:#4A5168;margin-top:12px}
+.disc p em{font-style:normal;font-weight:700;color:var(--navy)}
+.card{position:absolute;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);border:5px solid #fff}
+.card .in{width:100%;height:100%;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;animation:kb var(--kd,8s) var(--d) linear both}
+.label{position:absolute;left:16px;bottom:16px;background:rgba(20,28,64,.9);color:#fff;font-size:19px;font-weight:800;padding:8px 16px;border-radius:999px}
+.label span{color:var(--pink)}
+
+/* ---------- scene 1: intro ---------- */
+.intro{position:absolute;left:0;right:0;top:250px;text-align:center}
+.intro .eb{font-size:24px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#AEB6DA}
+.intro h1{font-size:150px;font-weight:900;letter-spacing:-5px;line-height:1}
+.intro h1.p{color:var(--pink)}
+.intro p{font-size:32px;color:#C9CFE8;margin-top:26px}
+.chips{position:absolute;left:150px;right:150px;bottom:120px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.chip{font-size:22px;font-weight:800;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid var(--k);animation:pop .55s var(--d) var(--ease) both}
+
+/* ---------- scene 2: timeline ---------- */
+.s2h{position:absolute;left:110px;top:170px}
+.s2h h2{font-size:72px;font-weight:900;letter-spacing:-2px}
+.s2h p{font-size:28px;color:#C9CFE8;margin-top:10px}
+.track{position:absolute;left:170px;right:170px;top:560px}
+.track .line{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--pink),var(--blue),var(--violet),var(--green));transform-origin:left;animation:draw 2.8s var(--d) var(--ease) both}
+.tdot{position:absolute;top:-17px;width:0;display:flex;flex-direction:column;align-items:center;animation:pop .5s var(--d) var(--ease) both}
+.tdot i{width:42px;height:42px;border-radius:50%;background:var(--navy2);border:8px solid var(--k);flex:none}
+.tdot b{font-size:17px;color:#AEB6DA;margin-top:12px;white-space:nowrap}
+.tdot span{font-size:19px;font-weight:800;margin-top:2px;white-space:nowrap;width:120px;text-align:center;line-height:1.15;white-space:normal}
+.phase{position:absolute;top:-150px;text-align:center;font-size:25px;font-weight:800;border-bottom:4px solid var(--k);padding-bottom:10px}
+.phase small{display:block;font-size:16px;letter-spacing:2px;color:var(--k);text-transform:uppercase;margin-bottom:4px}
+
+/* ---------- scene 4: dragons ---------- */
+.dgrid{position:absolute;left:860px;top:150px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dg{position:relative;height:270px;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:pop .7s var(--d) var(--ease) both}
+.dg img{width:100%;height:100%;object-fit:cover}
+.dg .dimmer{position:absolute;inset:0;background:var(--navy2);opacity:0;animation:fadeIn .7s var(--dd) ease both;animation-name:dimfade}
+@keyframes dimfade{from{opacity:0}to{opacity:.62}}
+.badge{position:absolute;right:16px;top:16px;background:var(--green);color:#fff;font-size:19px;font-weight:900;padding:9px 16px;border-radius:999px;animation:pop .6s var(--d) var(--ease) both}
+.napkin{left:860px;top:740px;width:560px;height:240px}
+.stamp{position:absolute;left:1470px;top:800px;font-size:30px;font-weight:900;color:#FF8FA3;border:5px solid #FF8FA3;border-radius:14px;padding:10px 20px;transform:rotate(-6deg);animation:pop .6s var(--d) var(--ease) both}
+
+/* ---------- scene 5: control ---------- */
+.part{position:absolute;inset:0;animation:out .6s var(--o) ease both}
+.arrow{position:absolute;height:10px;background:#fff;border-radius:10px;transform-origin:left;animation:draw .7s var(--d) var(--ease) both}
+.arrow::after{content:"";position:absolute;right:-6px;top:-13px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.vs{position:absolute;font-size:28px;font-weight:900;background:var(--pink);padding:14px 24px;border-radius:999px;text-align:center;line-height:1.1}
+.slider{position:absolute;background:#fff;color:var(--navy);border-radius:18px;padding:18px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.slider b{font-size:20px}.slider small{font-size:16px;color:#5B6275;margin-left:8px}
+.rail{position:relative;height:10px;background:#E3E1DA;border-radius:10px;margin-top:16px}
+.rail .f{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--violet);width:22%;animation:fill 1.4s var(--d) var(--ease) both}
+.rail .k{position:absolute;top:-9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:6px solid var(--violet);left:22%;animation:knob 1.4s var(--d) var(--ease) both}
+
+/* ---------- scene 6: everyday ---------- */
+.todo{position:absolute;left:860px;top:170px;width:500px;background:#fff;color:var(--navy);border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.todo h4{font-size:19px;font-weight:900;letter-spacing:1.6px;color:var(--green);text-transform:uppercase}
+.todo h3{font-size:27px;margin:4px 0 16px}
+.todo li{list-style:none;display:flex;gap:14px;align-items:center;font-size:23px;font-weight:600;padding:11px 0;border-top:1px solid #EEE}
+.todo li i{flex:none;width:32px;height:32px;border-radius:9px;border:3px solid #B9BDCB;animation:tick .45s var(--d) ease both}
+.todo li span{animation:strike .4s var(--d) ease both}
+.syv{position:absolute;left:1400px;top:170px;width:420px}
+.syv .ph{position:relative;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.syv .ph img{width:100%;display:block}
+.syv .down{font-size:22px;font-weight:800;color:var(--teal);text-align:center;margin:14px 0}
+.syv .cap{font-size:18px;color:#C9CFE8;margin-top:10px;line-height:1.35}
+.syv .cap b{color:#fff}
+
+/* ---------- scene 7: outro ---------- */
+.ahead{position:absolute;left:110px;top:200px;width:1700px}
+.ahead h2{font-size:66px;font-weight:900;letter-spacing:-1.5px;margin-bottom:40px}
+.ahead h2 span{color:var(--pink)}
+.ahead li{list-style:none;font-size:52px;font-weight:800;padding:18px 0 18px 70px;position:relative}
+.ahead li::before{content:"";position:absolute;left:0;top:34px;width:38px;height:12px;border-radius:6px;background:var(--teal)}
+.closing{position:absolute;left:0;right:0;top:300px;text-align:center}
+.closing p{font-size:84px;font-weight:900;letter-spacing:-2px;line-height:1.1}
+.closing p.pk{color:var(--pink)}
+.closing .sig{font-size:28px;font-weight:700;color:#AEB6DA;margin-top:60px}
+.closing .sig b{color:#fff}
+</style></head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="brand"><b>Jess Boyd</b> · My Semester with <span>AI</span></div>
+<div class="progress"><i></i></div>
+
+<!-- SCENE 1 · 0–4.6s · Intro -->
+<div class="scene" style="--s:0s;--len:4.6s">
+  <div class="intro">
+    <div class="eb fi" style="--d:.1s">Fall 2026 · Development with Digital Innovation</div>
+    <h1 class="fu" style="--d:.3s">14 weeks.</h1>
+    <h1 class="fu p" style="--d:.8s">14 AI tools.</h1>
+    <p class="fu" style="--d:1.5s">One semester of hands-on experiments, documented in my AI Journal.</p>
+  </div>
+  <div class="chips">{{CHIPS}}</div>
+</div>
+
+<!-- SCENE 2 · 4.6–9.2s · Timeline -->
+<div class="scene" style="--s:4.6s;--len:4.6s">
+  <div class="s2h"><h2 class="fu" style="--d:4.8s">My AI Journal, week by week</h2><p class="fu" style="--d:5.0s">One new tool each week, and a different lesson from each one.</p></div>
+  <div class="track">
+    <div class="line" style="--d:5.2s"></div>
+    {{DOTS}}
+    <div class="phase kc fu" style="--d:7.7s;left:-3%;width:29%"><small>Weeks 2–5</small>Make me something</div>
+    <div class="phase kl fu" style="--d:7.9s;left:28%;width:26%"><small>Weeks 6–9</small>Is this actually good?</div>
+    <div class="phase kb fu" style="--d:8.1s;left:58%;width:20%"><small>Weeks 10–12</small>Let me control it</div>
+    <div class="phase ko fu" style="--d:8.3s;left:82%;width:21%"><small>Weeks 13–15</small>Help with real life</div>
+  </div>
+</div>
+
+<!-- SCENE 3 · 9.2–17.6s · Chapter 1 -->
+<div class="scene kc" style="--s:9.2s;--len:8.4s">
+  <div class="left">
+    <span class="tag fu" style="--d:9.4s">Chapter 1 · Weeks 2–5</span>
+    <div class="title fu" style="--d:9.6s">“Make me<br>something.”</div>
+    <p class="sub fu" style="--d:9.9s">A pop-punk song, a medieval Cyclops comedy, and my dogs telling a joke.</p>
+    <div class="disc fu" style="--d:13.3s"><small>DISCOVERY 01</small><b>Prompting is really creative direction.</b><p><em>“More words didn't necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p></div>
+  </div>
+  <div class="card sl" style="--d:10.2s;--r:-3deg;left:860px;top:140px;width:620px;height:360px"><div class="in"><img src="{{suno}}" style="--d:10.2s"></div><div class="label"><span>Wk 2</span> · Suno song</div></div>
+  <div class="card sl" style="--d:10.8s;--r:2deg;left:1220px;top:390px;width:600px;height:340px"><div class="in"><img src="{{openart}}" style="--d:10.8s"></div><div class="label"><span>Wk 4</span> · OpenArt Cyclops scene</div></div>
+  <div class="card sl" style="--d:11.4s;--r:-2deg;left:900px;top:600px;width:420px;height:380px"><div class="in"><img src="{{obi}}" style="--d:11.4s;object-position:center 30%"></div><div class="label"><span>Wk 5</span> · Obi &amp; Penny in Hedra</div></div>
+</div>
+
+<!-- SCENE 4 · 17.6–26s · Chapter 2 -->
+<div class="scene kl" style="--s:17.6s;--len:8.4s">
+  <div class="left">
+    <span class="tag fu" style="--d:17.8s">Chapter 2 · Weeks 6–9</span>
+    <div class="title fu" style="--d:18.0s">“Is this actually good?”</div>
+    <p class="sub fu" style="--d:18.3s">One prompt, four styles in Adobe Firefly. The ones I liked weren't the most polished.</p>
+    <div class="disc fu" style="--d:22.4s"><small>DISCOVERY 02</small><b>Generating something isn't the same as knowing how to create something good.</b></div>
+  </div>
+  <div class="dgrid">
+    <div class="dg" style="--d:18.6s;--dd:20.2s"><img src="{{d_oil}}"><div class="dimmer"></div><div class="label">Oil painting</div></div>
+    <div class="dg" style="--d:18.8s"><img src="{{d_mixed}}"><div class="label">Mixed media</div><div class="badge" style="--d:20.4s">✓ Less “AI-looking”</div></div>
+    <div class="dg" style="--d:19.0s"><img src="{{d_screen}}"><div class="label">Screen print</div><div class="badge" style="--d:20.6s">✓ Less “AI-looking”</div></div>
+    <div class="dg" style="--d:19.2s;--dd:20.2s"><img src="{{d_pencil}}"><div class="dimmer"></div><div class="label">Colored pencil</div></div>
+  </div>
+  <div class="card napkin sl" style="--d:21.2s"><div class="in"><img src="{{napkin}}" style="--d:21.2s;--kd:5s"></div><div class="label"><span>Wk 8</span> · Napkin AI visuals</div></div>
+  <div class="stamp" style="--d:21.8s">Lost the nuance</div>
+</div>
+
+<!-- SCENE 5 · 26–35.6s · Chapter 3 -->
+<div class="scene kb" style="--s:26s;--len:9.6s">
+  <div class="left">
+    <span class="tag fu" style="--d:26.2s">Chapter 3 · Weeks 10–12</span>
+    <div class="title fu" style="--d:26.4s">“Let me<br>control it.”</div>
+    <p class="sub fu" style="--d:26.7s">I turned 2D art into 3D and built a playable game, then gave the same prompt to a second tool.</p>
+    <div class="disc fu" style="--d:33.0s"><small>DISCOVERY 03</small><b>The best tools let me make changes myself.</b><p><em>“Sometimes it's easier to just do something</em> than try to explain to AI what I want it to do.” — Astrocade, Week 12</p></div>
+  </div>
+  <div class="part" style="--o:30.3s">
+    <div class="card fi" style="--d:26.9s;left:860px;top:200px;width:420px;height:560px"><div class="in"><img src="{{linocut}}" style="--d:26.9s;--kd:5s"></div><div class="label">2D linocut-style art</div></div>
+    <div class="arrow" style="--d:27.7s;left:1310px;top:470px;width:110px"></div>
+    <div class="card wipe" style="--d:28.1s;left:1450px;top:200px;width:400px;height:560px"><div class="in"><img src="{{model3d}}" style="--d:28.1s;--kd:5s"></div><div class="label"><span>Wk 10</span> · MeshyAI 3D model</div></div>
+  </div>
+  <div class="card sl" style="--d:30.6s;left:860px;top:200px;width:580px;height:560px"><div class="in"><img src="{{rosebud}}" style="--d:30.6s;--kd:5s"></div><div class="label"><span>Wk 11</span> · Rosebud</div></div>
+  <div class="vs pop" style="--d:31.2s;left:1400px;top:420px;z-index:3">Same<br>prompt</div>
+  <div class="card sl" style="--d:31.4s;left:1540px;top:150px;width:300px;height:610px"><div class="in"><img src="{{astro}}" style="--d:31.4s;--kd:5s"></div><div class="label"><span>Wk 12</span> · Astrocade</div></div>
+  <div class="slider fu" style="--d:31.9s;left:1420px;top:790px;width:420px"><b>Dragon speed</b><small>no re-prompting</small><div class="rail"><div class="f" style="--d:32.4s"></div><div class="k" style="--d:32.4s"></div></div></div>
+</div>
+
+<!-- SCENE 6 · 35.6–42.2s · Chapter 4 -->
+<div class="scene ko" style="--s:35.6s;--len:6.6s">
+  <div class="left">
+    <span class="tag fu" style="--d:35.8s">Chapter 4 · Weeks 13–15</span>
+    <div class="title fu" style="--d:36.0s">“Help with<br>real life.”</div>
+    <p class="sub fu" style="--d:36.3s">Turning a brain dump into tasks, and using AI to <b>discover</b> art instead of generating it.</p>
+    <div class="disc fu" style="--d:39.4s"><p style="margin:0;font-size:24px"><em>“What if we put more thought into how AI could help people with things they struggle with</em> in their everyday lives?” — Goblin Tools, Week 14</p></div>
+  </div>
+  <div class="todo sl" style="--d:36.4s">
+    <h4>Goblin Tools · Compiler</h4><h3>My brain dump → tasks</h3>
+    <ul>
+      <li><i style="--d:37.2s"></i><span style="--d:37.2s">Finish my last two AI journals</span></li>
+      <li><i style="--d:37.6s"></i><span style="--d:37.6s">Get the leadership forum polls ready</span></li>
+      <li><i style="--d:38.0s"></i><span style="--d:38.0s">Pick up my dog's medicine</span></li>
+      <li><i style="--d:38.4s"></i><span style="--d:38.4s">Put up the Christmas tree</span></li>
+      <li><i style="--d:38.8s"></i><span style="--d:38.8s">Call my mom to check in</span></li>
+    </ul>
+  </div>
+  <div class="syv">
+    <div class="ph fi" style="--d:37.4s"><img src="{{dog}}" style="height:250px;object-fit:cover;object-position:center 60%"></div>
+    <div class="down fi" style="--d:38.2s">↓ Share Your View matched it to ↓</div>
+    <div class="ph wipeD" style="--d:38.5s"><img src="{{painting}}"></div>
+    <p class="cap fi" style="--d:39.2s"><b>Dawn—Hunter with Dog</b>, Henri Joseph Harpignies, 1882</p>
+  </div>
+</div>
+
+<!-- SCENE 7 · 42.2–50s · Outro -->
+<div class="scene last" style="--s:42.2s;--len:7.8s">
+  <div class="part" style="--o:46.0s">
+    <div class="ahead">
+      <h2 class="fu" style="--d:42.4s">Next: as a UX/UI designer, <span>I'll use AI to…</span></h2>
+      <ul>
+        <li class="sr" style="--d:43.0s">Prototype earlier, not just faster.</li>
+        <li class="sr" style="--d:43.6s">Keep the creative direction my own.</li>
+        <li class="sr" style="--d:44.2s">Design for different levels of support.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="closing">
+    <p class="fu" style="--d:46.4s">Generating something isn't the same</p>
+    <p class="fu" style="--d:46.8s">as knowing how to</p>
+    <p class="fu pk" style="--d:47.2s">create something good.</p>
+    <div class="sig fi" style="--d:48.0s"><b>Jess Boyd</b> · My Semester with AI · Fall 2026</div>
+  </div>
+</div>
+</body></html>
