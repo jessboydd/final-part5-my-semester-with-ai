@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tool Explorer · Jess Boyd · Fall 2026</title>
+<style>
+:root{
+  --navy:#1B2550; --navy-2:#2A3670; --ink:#1E2333; --muted:#5B6275; --line:#E3E1DA;
+  --bg:#F7F6F2; --card:#fff; --pink:#E9799F; --teal:#17706E; --blue:#3AA6CF; --green:#58A55C; --violet:#7D6FD6;
+  --r:16px; --shadow:0 1px 2px rgba(20,25,50,.06),0 6px 20px rgba(20,25,50,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(27,37,80,.96);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.brand{color:#fff;font-weight:800;letter-spacing:.2px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--pink)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+.nav ul a{color:#D7DBEE;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nav ul a:hover,.nav ul a.act{background:rgba(255,255,255,.12);color:#fff}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#AEB6DA}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:850;letter-spacing:-1px;margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p.lede{font-size:19px;color:#DDE1F2;max-width:560px;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;min-width:120px}
+.stat b{display:block;font-size:28px;line-height:1}
+.stat span{font-size:13px;color:#C5CBE6}
+.cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.collage{position:relative;height:380px}
+.hs{position:absolute;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:4px solid #fff;object-fit:cover}
+.hs0{width:62%;height:56%;left:0;top:4%;transform:rotate(-4deg)}
+.hs1{width:42%;height:52%;right:0;top:0;transform:rotate(5deg)}
+.hs2{width:44%;height:46%;left:8%;bottom:0;transform:rotate(3deg)}
+.hs3{width:38%;height:44%;right:4%;bottom:2%;transform:rotate(-5deg)}
+.hs4{width:30%;height:30%;left:40%;top:36%;transform:rotate(-1deg);z-index:2}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.4vw,38px);font-weight:850;letter-spacing:-.5px;color:var(--navy)}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:640px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+.howto{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:22px}
+.howto b{color:var(--ink)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);display:flex;gap:8px;align-items:center}
+.chip span{background:var(--bg);border-radius:999px;padding:0 7px;font-size:12px}
+.chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--navy))}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.on span{background:rgba(255,255,255,.2)}
+.ctrl{margin-left:auto;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--teal);cursor:pointer;padding:8px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border-top:5px solid var(--c);display:flex;flex-direction:column;transition:transform .15s}
+.card:not(.open):hover{transform:translateY(-2px)}
+.card.open{grid-column:1/-1}
+.card.hide{display:none}
+.card-head{all:unset;cursor:pointer;display:flex;gap:14px;padding:18px 18px 10px;align-items:flex-start}
+.card-head:focus-visible{outline:3px solid var(--pink);outline-offset:-3px;border-radius:12px}
+.mono{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--c);font-weight:850;display:grid;place-items:center;font-size:17px;filter:saturate(1.2)}
+.meta{display:flex;flex-direction:column;gap:2px;flex:1}
+.wk{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.nm{font-size:20px;font-weight:800;color:var(--navy)}
+.tg{font-size:14px;color:var(--muted)}
+.chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);position:relative;margin-top:6px;transition:transform .2s}
+.chev::after{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg)}
+.card.open .chev{transform:rotate(180deg)}
+.card-foot{display:flex;gap:8px;align-items:center;padding:6px 18px 16px;margin-top:auto;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);padding:3px 10px;border-radius:999px}
+.fav{font-size:12px;font-weight:800;color:#9A6A00;background:#FFF1C9;padding:3px 10px;border-radius:999px}
+.visit{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;color:var(--teal)}
+.visit:hover{text-decoration:underline}
+.detail{border-top:1px solid var(--line);padding:22px}
+.detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.what{font-size:17px;margin:0 0 14px;color:var(--ink)}
+.detail h4{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:14px 0 4px}
+.detail p{margin:0}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pro,.con{border-radius:12px;padding:12px 14px}
+.pro{background:#E6F4EE}.pro h4{color:#1F7A4E;margin-top:0}
+.con{background:#FCEBEC}.con h4{color:#B23A48;margin-top:0}
+blockquote{margin:18px 0 0;padding:14px 18px;border-left:5px solid var(--pink);background:#FFF6F9;border-radius:0 12px 12px 0;font-size:17px;font-weight:600;color:var(--navy)}
+blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
+.best{margin-top:14px!important;font-size:14px;color:var(--muted)}
+.col-shots{display:grid;gap:12px;align-content:start}
+.shot{margin:0}
+.zoom{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.zoom img{width:100%;max-height:300px;object-fit:cover;object-position:top}
+.shot figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+
+/* timeline */
+#timeline{background:#fff}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.phase{background:var(--bg);border-radius:14px;padding:14px 16px;border-top:4px solid var(--navy)}
+.phase:nth-child(2){border-color:var(--blue)}.phase:nth-child(3){border-color:var(--violet)}.phase:nth-child(4){border-color:var(--green)}
+.pw{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.phase b{display:block;color:var(--navy);margin:4px 0}
+.phase p{margin:0;font-size:14px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:22px 0 8px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;position:relative;overflow-x:auto}
+.tl::before{content:"";position:absolute;left:0;right:0;top:30px;height:4px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--violet),var(--green));border-radius:4px}
+.tl a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);gap:4px;padding:0 2px}
+.dot{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c);position:relative;z-index:1;transition:transform .15s}
+.tl a:hover .dot{transform:scale(1.25)}
+.twk{font-size:11px;font-weight:800;color:var(--muted);margin-top:6px}
+.tnm{font-size:12.5px;font-weight:800;color:var(--navy)}
+.tstar{color:#E0A100;margin-left:2px}
+.tms{font-size:11.5px;color:var(--muted);line-height:1.35}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* projects */
+.project{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:30px;margin-bottom:24px}
+.project:nth-child(even) .p-text{order:2}
+.p-num{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--pink)}
+.project h3{font-size:26px;color:var(--navy);margin:6px 0 4px;font-weight:850}
+.p-wk{font-size:14px;color:var(--muted);font-weight:600}
+.p-text>p{margin:12px 0}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 90px 1fr;gap:8px;align-items:start;font-size:14.5px}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.steps b{color:var(--navy);padding-top:2px}.steps span{padding-top:2px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.cmp th,.cmp td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.cmp th{background:var(--navy);color:#fff;font-size:13px}
+.cmp th:first-child{border-radius:8px 0 0 0}.cmp th:last-child{border-radius:0 8px 0 0}
+.cmp td:first-child{font-weight:700;color:var(--muted)}
+.p-links{font-size:14px;display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.p-gallery{display:grid;gap:10px;align-content:start;grid-template-columns:1fr 1fr}
+.p-gallery .zoom img{height:190px;max-height:none}
+.p-gallery.g2{grid-template-columns:1fr}
+.p-gallery.g2 .zoom img{height:auto;max-height:340px;object-fit:contain;background:#f3f3f3}
+
+/* takeaways */
+#takeaways{background:var(--navy);color:#fff}
+#takeaways .sec-head h2{color:#fff}#takeaways .sec-head p{color:#C5CBE6}#takeaways .kicker{color:var(--pink)}
+.tks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px}
+.tk-n{font-size:40px;font-weight:900;color:var(--pink);line-height:1}
+.tk h3{font-size:21px;margin:10px 0 10px}
+.tk p{color:#D3D8EE;margin:0 0 14px;font-size:15px}
+.tk-t{font-size:12.5px;font-weight:700;color:#9FD8D5;letter-spacing:.3px}
+.closing{text-align:center;font-size:clamp(20px,2.6vw,28px);font-weight:800;margin:44px auto 0;max-width:820px}
+.closing span{color:var(--pink)}
+
+/* apply */
+.aps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ap{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);border-left:5px solid var(--teal)}
+.ap h4{color:var(--navy);font-size:17px;margin-bottom:8px}
+.ap p{margin:0;font-size:14.5px;color:var(--muted)}
+footer{background:#121A3A;color:#AEB6DA;font-size:14px;padding:36px 0}
+footer b{color:#fff}
+footer p{margin:6px 0;max-width:860px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,14,30,.85)}
+dialog img{max-width:92vw;max-height:84vh;border-radius:10px;margin:auto}
+dialog p{color:#fff;text-align:center;margin:10px 0 0}
+dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+
+@media (max-width:980px){
+  .tl{grid-template-columns:repeat(7,1fr);row-gap:22px}.tl::before{display:none}
+  .hero .wrap,.detail-grid,.project{grid-template-columns:1fr}
+  .project:nth-child(even) .p-text{order:0}
+  .collage{height:300px}
+  .grid,.tks{grid-template-columns:1fr 1fr}
+  .phases,.aps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .grid,.tks,.phases,.aps,.pros-cons{grid-template-columns:1fr}
+  .collage{display:none}
+  .nav ul{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.nav,.filters,dialog{display:none}.detail{display:block!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">AI Tool <span>Explorer</span></a>
+    <ul>
+      <li><a href="#tools">Tool Directory</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#takeaways">Takeaways</a></li>
+      <li><a href="#apply">Applying It</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Jess Boyd · Fall 2026 · Development with Digital Innovation</span>
+      <h1>My AI Tool <em>Explorer</em></h1>
+      <p class="lede">Over 14 weeks, I tested a different AI tool each week and documented it in my AI Journal. This is what I tried, what worked, where each tool fell short, and what I would tell someone trying it for the first time.</p>
+      <div class="stats">
+        <div class="stat"><b>14</b><span>AI tools tested</span></div>
+        <div class="stat"><b>14</b><span>weeks of journals</span></div>
+        <div class="stat"><b>3</b><span>featured projects</span></div>
+        <div class="stat"><b>3</b><span>favorites (★)</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#tools">Explore the tools</a>
+        <a class="btn ghost" href="#takeaways">Skip to key takeaways</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">{{HERO_IMGS}}</div>
+  </div>
+</header>
+
+<main>
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">AI Tool Directory</span>
+        <h2>14 tools, in my own words</h2>
+        <p>Every description comes from my own testing, not marketing copy. Each card shows what the tool does, what I used it for, what worked, where it fell short, and what I learned.</p>
+      </div>
+    </div>
+    <div class="howto"><span><b>Click a card</b> to expand its details</span><span><b>Filter</b> by how I used each tool</span><span><b>Click a screenshot</b> to enlarge it</span><span><b>★</b> = one of my three favorites</span></div>
+    <div class="filters" role="toolbar" aria-label="Filter tools">{{FILTERS}}<button class="ctrl" id="toggleAll">Expand all</button></div>
+    <div class="grid" id="grid">{{CARDS}}</div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Semester Timeline</span>
+        <h2>How my approach changed over 14 weeks</h2>
+        <p>One tool per journal week, with the discovery that stuck with me most each week. Click a week to jump to that tool.</p>
+      </div>
+    </div>
+    {{TIMELINE}}
+    <div class="legend"><span><i style="background:#E9799F"></i>Create</span><span><i style="background:#3AA6CF"></i>Learn &amp; Think</span><span><i style="background:#58A55C"></i>Organize</span><span><i style="background:#7D6FD6"></i>Build &amp; Discover</span><span><span style="color:#E0A100">★</span> Favorite</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Projects &amp; Experiments</span>
+        <h2>Three experiments, start to finish</h2>
+        <p>These experiments show my process best: give AI a clear brief, look closely at what comes back, correct it, and compare.</p>
+      </div>
+    </div>
+    {{PROJECTS}}
+  </div>
+</section>
+
+<section id="takeaways">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Key Takeaways</span>
+        <h2>My three most important lessons</h2>
+        <p>What 14 weeks of experimenting taught me about working with AI.</p>
+      </div>
+    </div>
+    <div class="tks">{{TAKEAWAYS}}</div>
+    <p class="closing">“Generating something isn’t the same as <span>knowing how to create something good.</span>”</p>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Looking Ahead</span>
+        <h2>How I'll use AI in UX/UI design</h2>
+        <p>I don't necessarily want AI to make everything easier for me. I want it to help me get ideas out of my head and in front of people sooner, while I keep the judgment and creative direction.</p>
+      </div>
+    </div>
+    <div class="aps">{{APPLY}}</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How this was made.</b> Source material: my 14 Fall 2026 AI Journal entries in Notion (Weeks 2–15), the screenshots I took during each exploration, and my AI-summarized journal report. I directed the content, structure, and visual design. Claude (in Claude Code) read my journals, drafted the copy for my review, and built this single HTML file. All screenshots are my own and are embedded in the file, so it works offline.</p>
+    <p>Tool links go to each tool's official website. Loom links go to my own recordings from the journal.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged screenshot"><button aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+<script>
+(() => {
+  const cards=[...document.querySelectorAll('.card')];
+  function setOpen(card,open){
+    card.classList.toggle('open',open);
+    const b=card.querySelector('.card-head'); b.setAttribute('aria-expanded',open);
+    card.querySelector('.detail').hidden=!open;
+  }
+  cards.forEach(c=>c.querySelector('.card-head').addEventListener('click',()=>{
+    const open=!c.classList.contains('open'); setOpen(c,open);
+    if(open) setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'nearest'}),40);
+  }));
+  const tAll=document.getElementById('toggleAll');
+  tAll.addEventListener('click',()=>{
+    const vis=cards.filter(c=>!c.classList.contains('hide'));
+    const anyClosed=vis.some(c=>!c.classList.contains('open'));
+    vis.forEach(c=>setOpen(c,anyClosed)); tAll.textContent=anyClosed?'Collapse all':'Expand all';
+  });
+  document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===ch));
+    const f=ch.dataset.f; cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));
+  }));
+  document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{
+    const c=document.getElementById('tool-'+a.dataset.open);
+    document.querySelector('.chip[data-f="all"]').click(); setOpen(c,true);
+  }));
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>{
+    lb.querySelector('img').src=z.querySelector('img').src;
+    lb.querySelector('p').textContent=z.dataset.cap; lb.showModal();
+  }));
+  lb.addEventListener('click',e=>{ if(e.target!==lb.querySelector('img')) lb.close(); });
+  const links=[...document.querySelectorAll('.nav ul a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ An interactive and multimedia showcase of Jess Boyd's Fall 2026 AI Journal (Deve
 ## Deliverables
 | # | Artifact | Format | Location |
 |---|----------|--------|----------|
-| 1 | AI Tool Explorer (interactive dashboard) | Self-contained `.html` | `dashboard/` (in progress) |
+| 1 | AI Tool Explorer (interactive dashboard) | Self-contained `.html` | `dashboard/Jess-Boyd-AI-Tool-Explorer.html` (draft 1; rebuild with `python3 dashboard/build.py`) |
 | 2 | AI Tool Stack & Learning Infographic | High-res PNG/PDF | `infographic/` (in progress) |
 | 3 | My AI Journey in Motion | 30–60s MP4 | `motion/` (in progress) |
 | 4 | Loom walkthrough | Link (recorded by Jess) | — |
