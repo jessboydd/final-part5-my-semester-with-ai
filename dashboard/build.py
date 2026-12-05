@@ -1,9 +1,9 @@
 """Build the self-contained AI Tool Explorer HTML.
 
 Usage: python3 dashboard/build.py
-Output: dashboard/Jess-Boyd-AI-Tool-Explorer.html (all screenshots inlined as base64)
+Output: dashboard/Jess-Boyd-AI-Tool-Explorer.html (screenshots and fonts inlined as base64)
 """
-import base64, io, json, os, sys
+import base64, io, os, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,15 +12,20 @@ sys.path.insert(0, HERE)
 from content import CATEGORIES, TOOLS, PHASES, MILESTONES, PROJECTS, TAKEAWAYS, APPLY  # noqa
 
 SRC = os.path.join(ROOT, "assets", "journal-screenshots")
+FONTS = os.path.join(ROOT, "assets", "fonts")
 _cache = {}
 
 
-def img(name, width=1100, q=72):
-    key = (name, width)
+def img(name, width=1100, q=72, box=None):
+    """Return a base64 JPEG data URI. box = fractional crop (l, t, r, b)."""
+    key = (name, width, box)
     if key in _cache:
         return _cache[key]
     path = next(os.path.join(SRC, f) for f in os.listdir(SRC) if os.path.splitext(f)[0] == name)
     im = Image.open(path).convert("RGB")
+    if box:
+        W, H = im.size
+        im = im.crop((int(W * box[0]), int(H * box[1]), int(W * box[2]), int(H * box[3])))
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
@@ -28,6 +33,38 @@ def img(name, width=1100, q=72):
     uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
     _cache[key] = uri
     return uri
+
+
+def font_css():
+    out = []
+    for f in sorted(os.listdir(FONTS)):
+        if not f.endswith(".woff2"):
+            continue
+        fam, _, w, _ = f.split("-")
+        data = base64.b64encode(open(os.path.join(FONTS, f), "rb").read()).decode()
+        out.append(f'@font-face{{font-family:"{fam.title()}";font-weight:{w};font-display:block;'
+                   f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
+    return "\n".join(out)
+
+
+ASTRO = ("w12-astrocade-game", (.402, .085, .662, .918))
+# Card thumbnail per tool: (image, crop box, object-position)
+THUMBS = {
+    "suno": ("w02-suno-coverart", None, "center 30%"),
+    "notebooklm": ("w03-notebooklm-tesla-infographic", None, "center top"),
+    "openart": ("w04-openart-prompt-images", None, "center"),
+    "hedra": ("w05-hedra-obi-penny", None, "center 40%"),
+    "elevenlabs": ("w06-elevenlabs-voices", None, "left top"),
+    "reclaim": ("w07-reclaim-calendar", None, "left top"),
+    "napkin": ("w08-napkin-effects", None, "center"),
+    "firefly": ("w09-firefly-dragon-2", None, "center"),
+    "meshy": ("w10-meshy-illustration", None, "center 20%"),
+    "rosebud": ("w11-rosebud-artversions", None, "center"),
+    "astrocade": (ASTRO[0], ASTRO[1], "center 30%"),
+    "edge": ("w13-edge-question", None, "left center"),
+    "goblin": ("w14-goblin-home", None, "center top"),
+    "syv": ("w15-syv-dog-match3", None, "center"),
+}
 
 
 def esc(s):
@@ -39,34 +76,33 @@ def figure(name, cap, cls=""):
             f'<img loading="lazy" src="{img(name)}" alt="{esc(cap)}"></button><figcaption>{esc(cap)}</figcaption></figure>')
 
 
+def short_name(t):
+    return t["name"].replace(" (Summary.com)", "")
+
+
 def tool_card(t):
     c = CATEGORIES[t["cat"]]
-    fav = '<span class="fav" title="One of my three favorites">★ Favorite</span>' if t.get("fav") else ""
-    initials = "".join(w[0] for w in t["name"].replace("(", "").split()[:2]).upper()
+    fav = '<span class="tag">★ Favorite</span>' if t.get("fav") else ""
+    th, box, pos = THUMBS[t["id"]]
     shots = "".join(figure(n, cap) for n, cap in t["imgs"])
     return f'''
-<article class="card" id="tool-{t["id"]}" data-cat="{t["cat"]}" style="--c:{c["color"]};--soft:{c["soft"]}">
+<article class="card" id="tool-{t["id"]}" data-cat="{t["cat"]}" style="--cc:{c["color"]};--fg:{c["fg"]};--soft:{c["soft"]}">
   <button class="card-head" aria-expanded="false" aria-controls="d-{t["id"]}">
-    <span class="mono" aria-hidden="true">{initials}</span>
-    <span class="meta">
-      <span class="wk">Week {t["week"]} · {t["date"]}</span>
-      <span class="nm">{t["name"]}</span>
-      <span class="tg">{t["tagline"]}</span>
-    </span>
-    <span class="chev" aria-hidden="true"></span>
+    <span class="thumb" aria-hidden="true"><img loading="lazy" src="{img(th, 700, 72, box)}" alt="" style="object-position:{pos}"></span>
+    <span class="top"><span>Week {t["week"]}</span><span>{t["date"]}</span></span>
+    <span class="nm">{short_name(t)}</span>
+    <span class="tg">{t["tagline"]}</span>
+    <span class="go" aria-hidden="true"></span>
   </button>
-  <div class="card-foot">
-    <span class="pill">{c["label"]}</span>{fav}
-    <a class="visit" href="{t["url"]}" target="_blank" rel="noopener">Visit site ↗</a>
-  </div>
+  <div class="card-foot"><span class="tag">{c["label"]}</span>{fav}<a class="visit" href="{t["url"]}" target="_blank" rel="noopener">Visit site ↗</a></div>
   <div class="detail" id="d-{t["id"]}" hidden>
     <div class="detail-grid">
       <div class="col-text">
         <p class="what">{t["what"]}</p>
         <h4>What I used it for</h4><p>{t["used"]}</p>
         <div class="pros-cons">
-          <div class="pro"><h4>✓ What worked</h4><p>{t["worked"]}</p></div>
-          <div class="con"><h4>✕ Where it fell short</h4><p>{t["short"]}</p></div>
+          <div class="pro"><h4>What worked</h4><p>{t["worked"]}</p></div>
+          <div class="con"><h4>Where it fell short</h4><p>{t["short"]}</p></div>
         </div>
         <blockquote>{t["lesson"]}</blockquote>
         <p class="best"><b>Best for:</b> {t["best"]}</p>
@@ -77,19 +113,24 @@ def tool_card(t):
 </article>'''
 
 
+PHASE_COLORS = ["#FFA3E0", "#FFC845", "#C9B6FF", "#A6E8C8"]
+
+
 def timeline():
     by_week = {t["week"]: t for t in TOOLS}
     items = []
     for w in range(2, 16):
         t = by_week[w]
         c = CATEGORIES[t["cat"]]
-        star = '<span class="tstar" title="Favorite">★</span>' if t.get("fav") else ""
-        items.append(f'''<li style="--c:{c["color"]}">
-  <a href="#tool-{t["id"]}" data-open="{t["id"]}"><span class="dot"></span>
-  <span class="twk">Wk {w}</span><span class="tnm">{t["name"].split(" (")[0].replace(" AI","") if t["id"] in ("syv","edge") else t["name"].split(" (")[0]}{star}</span>
-  <span class="tms">{MILESTONES[w]}</span></a></li>''')
-    phases = "".join(f'<div class="phase"><span class="pw">{p["weeks"]}</span><b>{p["title"]}</b><p>{p["text"]}</p></div>' for p in PHASES)
+        star = ' <span class="tstar" title="Favorite">★</span>' if t.get("fav") else ""
+        items.append(f'''<li style="--cc:{c["color"]}"><a href="#tool-{t["id"]}" data-open="{t["id"]}">
+  <span class="twk"><i></i>Wk {w}</span><span class="tnm">{short_name(t)}{star}</span><span class="tms">{MILESTONES[w]}</span></a></li>''')
+    phases = "".join(f'<div class="phase" style="--pc:{PHASE_COLORS[i]}"><span class="pn">0{i+1}</span><span class="pw">{p["weeks"]}</span>'
+                     f'<b>{p["title"]}</b><p>{p["text"]}</p></div>' for i, p in enumerate(PHASES))
     return f'<div class="phases">{phases}</div><ol class="tl">{"".join(items)}</ol>'
+
+
+PROJECT_COLORS = ["#C9B6FF", "#FFC845", "#A6E8C8"]
 
 
 def project(p, i):
@@ -99,45 +140,49 @@ def project(p, i):
         rows = p["table"]
         head = "".join(f"<th>{h}</th>" for h in rows[0])
         body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows[1:])
-        table = f'<table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+        table = f'<div class="cmp-wrap"><table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
     shots = "".join(figure(n, cap) for n, cap in p["imgs"])
     links = " ".join(f'<a href="{u}" target="_blank" rel="noopener">{l} ↗</a>' for l, u in p["links"])
     return f'''
-<article class="project" id="{p["id"]}">
-  <div class="p-text">
-    <span class="p-num">Project {i:02d}</span>
-    <h3>{p["title"]}</h3>
-    <span class="p-wk">{p["weeks"]}</span>
-    <p>{p["summary"]}</p>
-    <ol class="steps">{steps}</ol>
-    {table}
-    <blockquote>{p["lesson"]}</blockquote>
-    <p class="p-links">{links}</p>
+<article class="project" id="{p["id"]}" style="--pc:{PROJECT_COLORS[(i - 1) % 3]}">
+  <div class="p-head"><span class="p-num">{i:02d}</span><div><span class="p-wk">{p["weeks"]}</span><h3>{p["title"]}</h3></div></div>
+  <div class="p-body">
+    <div class="p-text">
+      <p class="p-sum">{p["summary"]}</p>
+      <ol class="steps">{steps}</ol>
+      {table}
+      <blockquote>{p["lesson"]}</blockquote>
+      <p class="p-links">{links}</p>
+    </div>
+    <div class="p-gallery g{len(p["imgs"])}">{shots}</div>
   </div>
-  <div class="p-gallery g{len(p["imgs"])}">{shots}</div>
 </article>'''
+
+
+TK_COLORS = [("#FF5B37", "#fff"), ("#3D5AFE", "#fff"), ("#DDF247", "#141414")]
+AP_COLORS = ["#FFA3E0", "#FFC845", "#A6E8C8", "#C9B6FF"]
 
 
 def build():
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     filters = '<button class="chip on" data-f="all">All 14</button>' + "".join(
-        f'<button class="chip" data-f="{k}" style="--c:{v["color"]}">{v["label"]} '
+        f'<button class="chip" data-f="{k}" style="--c:{v["color"]}"><i></i>{v["label"]} '
         f'<span>{sum(1 for t in TOOLS if t["cat"] == k)}</span></button>' for k, v in CATEGORIES.items())
-    takeaways = "".join(f'<div class="tk"><span class="tk-n">{t["n"]}</span><h3>{t["title"]}</h3><p>{t["text"]}</p><span class="tk-t">{t["tools"]}</span></div>' for t in TAKEAWAYS)
-    apply = "".join(f'<div class="ap"><h4>{a}</h4><p>{b}</p></div>' for a, b in APPLY)
-    hero = [("w11-rosebud-final", "Wk 11", "Dragon Air game", "82% center"),
-            ("w09-firefly-dragon-2", "Wk 9", "Firefly art styles", "center"),
-            ("w05-hedra-obi-penny", "Wk 5", "Obi & Penny in Hedra", "center"),
-            ("w10-meshy-illustration", "Wk 10", "MeshyAI 2D \u2192 3D", "top")]
-    hero_imgs = "".join(f'<figure class="tile"><img src="{img(n, 640, 72)}" alt="{c}" style="object-position:{pos}">'
-                        f'<figcaption><span>{w}</span> \u00b7 {c}</figcaption></figure>' for n, w, c, pos in hero)
-    out = (tpl.replace("{{FILTERS}}", filters)
+    takeaways = "".join(f'<div class="tk" style="--cc:{TK_COLORS[i][0]};--fg:{TK_COLORS[i][1]}"><span class="tk-n">{t["n"]}</span>'
+                        f'<h3>{t["title"]}</h3><p>{t["text"]}</p><span class="tk-t">{t["tools"]}</span></div>' for i, t in enumerate(TAKEAWAYS))
+    apply = "".join(f'<div class="ap" style="--cc:{AP_COLORS[i]}"><span class="ap-n">{i+1}</span><h4>{a}</h4><p>{b}</p></div>' for i, (a, b) in enumerate(APPLY))
+    legend = "".join(f'<span><i style="background:{v["color"]}"></i>{v["label"]}</span>' for v in CATEGORIES.values())
+    out = (tpl.replace("{{FONTS}}", font_css())
+              .replace("{{FILTERS}}", filters)
               .replace("{{CARDS}}", "".join(tool_card(t) for t in TOOLS))
               .replace("{{TIMELINE}}", timeline())
+              .replace("{{LEGEND}}", legend)
               .replace("{{PROJECTS}}", "".join(project(p, i + 1) for i, p in enumerate(PROJECTS)))
               .replace("{{TAKEAWAYS}}", takeaways)
               .replace("{{APPLY}}", apply)
-              .replace("{{HERO_IMGS}}", hero_imgs))
+              .replace("{{IMG_ASTRO}}", img(ASTRO[0], 700, 78, ASTRO[1]))
+              .replace("{{IMG_DRAGON}}", img("w09-firefly-dragon-2", 700, 75))
+              .replace("{{IMG_DOGS}}", img("w05-hedra-obi-penny", 600, 75)))
     dest = os.path.join(HERE, "Jess-Boyd-AI-Tool-Explorer.html")
     open(dest, "w", encoding="utf-8").write(out)
     print(dest, f"{os.path.getsize(dest)/1e6:.1f} MB")

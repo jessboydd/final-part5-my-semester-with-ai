@@ -3,10 +3,10 @@
 # and the AI-summarized report. See research/journal-notes.md.
 
 CATEGORIES = {
-    "create":   {"label": "Create",            "color": "#E9799F", "soft": "#FBE3EC"},
-    "learn":    {"label": "Learn & Think",     "color": "#3AA6CF", "soft": "#DDF0F8"},
-    "organize": {"label": "Organize",          "color": "#58A55C", "soft": "#E2F2DF"},
-    "build":    {"label": "Build & Discover",  "color": "#7D6FD6", "soft": "#E9E6F9"},
+    "create":   {"label": "Create",            "color": "#FF5B37", "fg": "#FFFFFF", "soft": "#FFE1D8"},
+    "learn":    {"label": "Learn & Think",     "color": "#3D5AFE", "fg": "#FFFFFF", "soft": "#DDE3FF"},
+    "organize": {"label": "Organize",          "color": "#DDF247", "fg": "#141414", "soft": "#F3FBC4"},
+    "build":    {"label": "Build & Discover",  "color": "#C9B6FF", "fg": "#141414", "soft": "#EEE8FF"},
 }
 
 TOOLS = [
