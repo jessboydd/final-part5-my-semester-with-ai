@@ -88,6 +88,13 @@ p{margin:0}
 .pro p,.con p{font-size:15px}
 .ob-img{border-radius:20px;overflow:hidden;background:#1a1a1a;align-self:start}
 .ob-img img{width:100%;display:block}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gc{background:var(--cc);color:var(--fg);border-radius:30px;padding:14px 14px 18px;display:flex;flex-direction:column}
+.gc-img{height:210px;border-radius:20px;overflow:hidden;background:rgba(0,0,0,.15);margin-bottom:16px}
+.gc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gc .sc-top,.gc h3,.gc p,.gc .sc-row{margin-left:10px;margin-right:6px}
+.gc h3{font-size:36px;font-weight:600;letter-spacing:-1.4px;line-height:1;margin-top:4px;margin-bottom:8px}
+.gc p{font-size:16px;line-height:1.4;opacity:.9;margin-bottom:16px;flex:1}
 </style>
 </head><body>
 <div class="wrap">
@@ -118,6 +125,11 @@ p{margin:0}
       <div class="stack">{{STACK}}</div>
       {{OPEN}}
     </div>
+  </section>
+  <section class="sec" id="optb">
+    <div class="sec-h"><div><span class="kick">Option B · Grid</span><h2>14 tools, in<br>my own words</h2></div><p>Same cards as a 3-column grid with a screenshot preview. Clicking a card would open it full width, like the MeshyAI card above.</p></div>
+    <div class="filters"><span class="search">⌕&nbsp; Search tools</span><span class="chip on">All 14</span><span class="chip" style="--c:var(--create)"><i></i>Create 5</span><span class="chip" style="--c:var(--learn)"><i></i>Learn &amp; Think 3</span><span class="chip" style="--c:var(--organize)"><i></i>Organize 2</span><span class="chip" style="--c:var(--build)"><i></i>Build &amp; Discover 4</span></div>
+    <div class="ggrid">{{GRID}}</div>
   </section>
 </div>
 </body></html>

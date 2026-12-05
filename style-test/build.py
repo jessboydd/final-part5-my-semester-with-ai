@@ -55,6 +55,25 @@ def stack_card(t, i):
 </article>'''
 
 
+GRID_IMG = {"notebooklm": ("w03-notebooklm-tesla-infographic", "center top"), "firefly": ("w09-firefly-dragon-2", "center"),
+            "goblin": ("w14-goblin-compiler", "center top"), "meshy": ("w10-meshy-illustration", "center 20%"),
+            "astrocade": ("ASTRO", "center 30%"), "hedra": ("w05-hedra-obi-penny", "center 40%")}
+
+
+def grid_card(t):
+    bg, fg, lab = CAT[t["cat"]]
+    fav = '<span class="tag">★ Favorite</span>' if t.get("fav") else ""
+    name, pos = GRID_IMG[t["id"]]
+    src = crop("w12-astrocade-game", (.395, .07, .67, .93), 700) if name == "ASTRO" else img(name, 700)
+    return f'''<article class="gc" style="--cc:{bg};--fg:{fg}">
+  <div class="gc-img"><img src="{src}" style="object-position:{pos}" alt=""></div>
+  <div class="sc-top"><span>Week {t["week"]}</span><span>{t["date"]}</span></div>
+  <h3>{t["name"].replace(" (Summary.com)", "")}</h3>
+  <p>{t["tagline"]}</p>
+  <div class="sc-row"><span class="tag">{lab}</span>{fav}<span class="go">→</span></div>
+</article>'''
+
+
 def build():
     stack = "".join(stack_card(T[k], i) for i, k in enumerate(["notebooklm", "firefly", "goblin", "meshy", "astrocade"]))
     o = T["meshy"]
@@ -72,7 +91,7 @@ def build():
   </div>
 </article>'''
     html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-    html = (html.replace("{{FONTS}}", font_css()).replace("{{STACK}}", stack).replace("{{OPEN}}", open_card)
+    html = (html.replace("{{FONTS}}", font_css()).replace("{{STACK}}", stack).replace("{{GRID}}", "".join(grid_card(T[k]) for k in ["notebooklm", "hedra", "firefly", "meshy", "astrocade", "goblin"])).replace("{{OPEN}}", open_card)
                 .replace("{{IMG_ROSEBUD}}", crop("w12-astrocade-game", (.395, .07, .67, .93), 700))
                 .replace("{{IMG_DRAGON}}", img("w09-firefly-dragon-2", 700))
                 .replace("{{IMG_DOGS}}", img("w05-hedra-obi-penny", 600)))
