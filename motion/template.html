@@ -49,10 +49,10 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .a-flip{animation:flip .9s var(--d) var(--expo) both}
 .a-fade{animation:up .6s var(--d) ease both}
 
-/* ===== transitions: three straight bars sweep across ===== */
+/* ===== transitions: three skewed bars sweep across ===== */
 .wipe{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.wipe i{position:absolute;top:-10%;bottom:-10%;left:-25%;width:150%;background:var(--c);transform:translateX(-120%);animation:bar 1.05s var(--d) cubic-bezier(.7,0,.3,1) both}
-@keyframes bar{0%{transform:translateX(-120%)}42%{transform:translateX(0)}58%{transform:translateX(0)}100%{transform:translateX(120%)}}
+.wipe i{position:absolute;top:-10%;bottom:-10%;left:-25%;width:150%;background:var(--c);transform:translateX(-120%) skewX(-14deg);animation:bar 1.05s var(--d) cubic-bezier(.7,0,.3,1) both}
+@keyframes bar{0%{transform:translateX(-120%) skewX(-14deg)}42%{transform:translateX(0) skewX(-14deg)}58%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(120%) skewX(-14deg)}}
 
 /* ===== chrome ===== */
 .brand{position:absolute;left:72px;right:72px;top:34px;font-size:19px;font-weight:500;color:var(--muted);z-index:40;padding-bottom:14px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between}
