@@ -128,8 +128,7 @@ def scene(s, e, cls, inner, cz=1.045, ox="50%", oy="50%"):
 
 def chapter_text(S, n, tag, title, sub, disc_t, disc):
     h_title, t = kin(title, S + .45, .07)
-    return (f'<div class="bignum" style="--d:{f(S + .15)}">0{n}</div>'
-            f'<div class="left"><span class="tag" style="--d:{f(S + .25)}">{tag}</span>'
+    return (f'<div class="left"><span class="tag" style="--d:{f(S + .25)}">{tag}</span>'
             f'<div class="title">{h_title}</div>'
             f'<p class="sub a-up" style="--d:{f(t + .2)}">{sub}</p>'
             f'<div class="disc a-up" style="--d:{f(disc_t)}">{disc}</div></div>')
