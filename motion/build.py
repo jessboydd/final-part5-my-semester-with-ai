@@ -2,18 +2,21 @@
 
 Usage: python3 motion/build.py && node motion/render.js
 All visuals are Jess Boyd's own journal screenshots. Text comes from the journals.
+Every animated element gets an absolute start time (--d); render.js seeks all
+CSS animations frame by frame, so the output is deterministic.
 """
-import base64, io, os
+import base64, io, os, sys
 from PIL import Image
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dashboard"))
-from build import font_css  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(os.path.dirname(HERE), "assets", "journal-screenshots")
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "dashboard"))
+from build import font_css  # noqa: E402  (dashboard/build.py)
+
+SRC = os.path.join(ROOT, "assets", "journal-screenshots")
 
 
-def img(name, box=None, width=1200, q=80):
+def img(name, box=None, width=1200, q=82):
     path = next(os.path.join(SRC, f) for f in os.listdir(SRC) if os.path.splitext(f)[0] == name)
     im = Image.open(path).convert("RGB")
     if box:
@@ -26,11 +29,11 @@ def img(name, box=None, width=1200, q=80):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-IMAGES = {
+I = {
     "suno": img("w02-suno-workspace", width=1100),
     "openart": img("w04-openart-prompt-images", width=1300),
     "obi": img("w05-hedra-obi-penny", width=900),
-    "napkin": img("w08-napkin-abovebelow", width=1100),
+    "napkin": img("w08-napkin-abovebelow", width=700),
     "d_screen": img("w09-firefly-dragon-1", width=800),
     "d_mixed": img("w09-firefly-dragon-2", width=800),
     "d_pencil": img("w09-firefly-dragon-3", width=800),
@@ -38,28 +41,193 @@ IMAGES = {
     "linocut": img("w10-meshy-illustration", width=900),
     "model3d": img("w10-meshy-split", box=(.69, .24, .975, .755), width=900),
     "rosebud": img("w11-rosebud-v1", box=(.33, .27, 1, .9), width=1100),
-    "astro": img("w12-astrocade-game", box=(.39, .03, .99, .93), width=1200),
-    "compiler": img("w14-goblin-compiler", width=1000),
+    "astro": img("w12-astrocade-game", box=(.39, .03, .99, .93), width=1300),
     "dog": img("w15-syv-dog", width=700),
     "painting": img("w15-syv-dog-match3", box=(.55, .165, .95, .74), width=1000),
 }
 
 TOOLS = [("Suno", "c"), ("NotebookLM", "l"), ("OpenArt", "c"), ("Hedra", "c"), ("ElevenLabs", "c"), ("Reclaim AI", "o"), ("Napkin AI", "l"),
          ("Adobe Firefly", "c"), ("MeshyAI", "b"), ("Rosebud AI", "b"), ("Astrocade", "b"), ("The Edge AI", "l"), ("Goblin Tools", "o"), ("Share Your View", "b")]
+PHASES = [("kc", "Weeks 2–5", "Making things for the first time", -3, 29), ("kl", "Weeks 6–9", "Testing AI against real work", 28, 26),
+          ("kb", "Weeks 10–12", "Building and comparing", 58, 20), ("ko", "Weeks 13–15", "AI for everyday life", 82, 21)]
+
+
+def f(t):
+    return f"{t:.2f}s"
+
+
+def kin(text, t, step=0.06):
+    """Kinetic type: words rise out of masks one after another.
+    Wrap words in *stars* to sweep a pink highlight across them once they land.
+    Use | for a line break. Returns (html, end_time)."""
+    out, hl, hl_start = [], False, None
+    for tok in text.split(" "):
+        if tok == "|":
+            out.append("<br>")
+            continue
+        start_hl = tok.startswith("*")
+        end_hl = tok.endswith("*") and len(tok) > 1
+        word = tok.strip("*")
+        if start_hl:
+            hl, hl_start = True, len(out)
+        out.append(f'<span class="w"><span style="--d:{f(t)}">{word}</span></span>')
+        t += step
+        if end_hl and hl:
+            seg = " ".join(out[hl_start:])
+            out = out[:hl_start] + [f'<span class="hl" style="--d:{f(t + .35)}">{seg}</span>']
+            hl = False
+    return " ".join(out).replace(" <br> ", "<br>"), t
+
+
+def card(x, y, w, h, src, label, t, anim="a-r", dx=0, dy=0, rot=0, z=1, extra=""):
+    return (f'<div class="pos" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--dx:{dx}px;--dy:{dy}px;rotate:{rot}deg;z-index:{z}">'
+            f'<div class="card {anim}" style="--d:{f(t)}"><img src="{src}" alt="">{extra}'
+            + (f'<div class="label">{label}</div>' if label else "") + '</div></div>')
+
+
+def wipe(t, colors):
+    bars = "".join(f'<i style="--c:{c};--d:{f(t + i * .09)}"></i>' for i, c in enumerate(colors))
+    return f'<div class="wipe">{bars}</div>'
+
+
+SW = .66  # scene switch happens this long after a wipe starts (top bar fully covering)
+
+
+def scene(s, e, cls, inner, cz=1.045, ox="50%", oy="50%"):
+    return (f'<div class="scene {cls}" style="--s:{f(s)};--len:{f(e - s)}">'
+            f'<div class="cam" style="--cz:{cz};--ox:{ox};--oy:{oy}">{inner}</div></div>')
+
+
+def chapter_text(S, n, tag, title, sub, disc_t, disc):
+    h_title, t = kin(title, S + .45, .07)
+    return (f'<div class="bignum" style="--d:{f(S + .15)}">0{n}</div>'
+            f'<div class="left"><span class="tag" style="--d:{f(S + .25)}">{tag}</span>'
+            f'<div class="title">{h_title}</div>'
+            f'<p class="sub a-up" style="--d:{f(t + .2)}">{sub}</p>'
+            f'<div class="disc a-up" style="--d:{f(disc_t)}">{disc}</div></div>')
 
 
 def build():
-    html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("{{FONTS}}", font_css())
-    for k, v in IMAGES.items():
-        html = html.replace("{{%s}}" % k, v)
-    # Scene 1: tool-name chips flying in
-    chips = "".join(f'<span class="chip k{c}" style="--d:{0.9 + i*0.11:.2f}s;--x:{(i%7)*250 - 750}px;--y:{(i//7)*80}px">{n}</span>' for i, (n, c) in enumerate(TOOLS))
-    # Scene 2: timeline dots
-    dots = "".join(f'<div class="tdot k{c}" style="--d:{5.3 + i*0.2:.2f}s;left:{i*100/13:.3f}%"><i></i><b>Wk {i+2}</b><span>{n}</span></div>' for i, (n, c) in enumerate(TOOLS))
-    html = html.replace("{{CHIPS}}", chips).replace("{{DOTS}}", dots)
+    W = [5.3, 11.5, 21.0, 30.7, 41.5, 50.3]      # wipe start times
+    X = [w + SW for w in W]                       # scene switch times
+    END = 58.5
+    body = []
+
+    # ---------- 1. Intro ----------
+    eb, _ = kin("Fall 2026 · Development with Digital Innovation", .2, .04)
+    l1, t = kin("14 weeks.", .45, .12)
+    l2, t = kin("*14 AI tools.*", .95, .12)
+    chips = "".join(f'<span class="chip k{c}" style="--d:{f(2.1 + i * .07)};rotate:{(-3, 2, -1, 3)[i % 4]}deg">{n}</span>' for i, (n, c) in enumerate(TOOLS))
+    shapes = (f'<div class="pos" style="right:110px;top:150px;width:360px;height:360px;--dx:-30px;--dy:20px">'
+              f'<div class="a-pop" style="--d:.3s;width:100%;height:100%;border-radius:50%;background:var(--learn)"></div></div>'
+              f'<div class="pos" style="right:330px;top:400px;width:200px;height:200px;--dx:30px;--dy:-10px">'
+              f'<div class="a-pop" style="--d:.55s;width:100%;height:100%;border-radius:0 0 200px 0;background:var(--yellow);animation-name:popIn,spinS;animation-duration:.7s,6s;animation-delay:.55s,.55s;animation-timing-function:var(--spring),linear;--rot:40deg"></div></div>'
+              f'<div class="pos" style="right:120px;top:560px;width:240px;height:80px;--dx:-40px">'
+              f'<div class="a-pop" style="--d:.8s;width:100%;height:100%;border-radius:80px;background:var(--pink)"></div></div>')
+    body.append(scene(0, X[0], "", shapes +
+                      f'<div class="intro"><div class="eb">{eb}</div><h1>{l1}</h1><h1>{l2}</h1>'
+                      f'<p class="a-up" style="--d:1.75s">One semester of hands-on experiments, documented in my AI Journal.</p></div>'
+                      f'<div class="chips">{chips}</div>', cz=1.06, ox="20%", oy="40%"))
+    body.append(wipe(W[0], ["var(--create)", "var(--learn)", "var(--yellow)"]))
+
+    # ---------- 2. Timeline ----------
+    S = X[0]
+    h2, t = kin("My AI Journal, | week by week", S + .15, .07)
+    dots = "".join(f'<div class="tdot k{c}" style="--d:{f(S + .9 + i * .16)};left:{i * 100 / 13:.3f}%"><i></i><b>Wk {i + 2}</b><span>{n}</span></div>' for i, (n, c) in enumerate(TOOLS))
+    phases = "".join(f'<div class="phase {k}" style="--d:{f(S + 3.2 + i * .14)};left:{l}%;width:{w}%"><small>{wk}</small>{name}</div>' for i, (k, wk, name, l, w) in enumerate(PHASES))
+    body.append(scene(X[0], X[1], "",
+                      f'<div class="s2h"><h2>{h2}</h2><p class="a-up" style="--d:{f(t + .15)}">One new tool each week, and a different lesson from each one.</p></div>'
+                      f'<div class="pos" style="left:0;top:0;width:1920px;height:1080px;--dx:-50px"><div class="track"><div class="line" style="--d:{f(S + .7)}"></div>{dots}{phases}</div></div>',
+                      cz=1.05, ox="50%", oy="70%"))
+    body.append(wipe(W[1], ["var(--yellow)", "var(--learn)", "var(--pink)"]))
+
+    # ---------- 3. Chapter 1 ----------
+    S = X[1]
+    txt = chapter_text(S, 1, "Chapter 1 · Weeks 2–5", "Making things | for the first time",
+                       "A pop-punk song, a medieval Cyclops comedy, and my dogs telling a joke.", S + 4.3,
+                       '<small>DISCOVERY 01</small><b>Prompting is really creative direction.</b>'
+                       '<p><em>“More words didn\'t necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p>')
+    cards = (card(860, 150, 990, 333, I["openart"], "<span>Wk 4</span> · OpenArt Cyclops scene", S + .8, "a-r", dx=-40, dy=10, rot=1)
+             + card(880, 530, 620, 415, I["suno"], "<span>Wk 2</span> · Suno song", S + 1.25, "a-b", dx=30, dy=-20, rot=-2, z=2)
+             + card(1540, 510, 310, 434, I["obi"], "<span>Wk 5</span> · Obi &amp; Penny in Hedra", S + 1.7, "a-r", dx=-20, dy=-30, rot=3, z=3))
+    body.append(scene(X[1], X[2], "kc", txt + cards, cz=1.05, ox="70%", oy="50%"))
+    body.append(wipe(W[2], ["var(--pink)", "var(--create)", "var(--yellow)"]))
+
+    # ---------- 4. Chapter 2 ----------
+    S = X[2]
+    txt = chapter_text(S, 2, "Chapter 2 · Weeks 6–9", "Testing AI | against real work",
+                       "One prompt, four styles in Adobe Firefly. The ones I liked weren't the most polished.", S + 5.0,
+                       '<small>DISCOVERY 02</small><b>Generating something isn\'t the same as knowing how to create something good.</b>')
+    dg = [("d_oil", "Oil painting", False), ("d_mixed", "Mixed media", True), ("d_screen", "Screen print", True), ("d_pencil", "Colored pencil", False)]
+    tiles = ""
+    for i, (k, lab, keep) in enumerate(dg):
+        over = (f'<div class="badge" style="--d:{f(S + 2.7 + i * .1)}">✓ Less “AI-looking”</div>' if keep
+                else f'<div class="dimmer" style="--d:{f(S + 2.5)}"></div>')
+        tiles += f'<div class="dg a-flip" style="--d:{f(S + .8 + i * .17)}"><img src="{I[k]}" alt="">{over}<div class="label">{lab}</div></div>'
+    grid = f'<div class="pos" style="left:0;top:0;width:1920px;height:1080px;--dx:-20px;--dy:10px"><div class="dgrid">{tiles}</div></div>'
+    napkin = card(870, 700, 240, 286, I["napkin"], "<span>Wk 8</span> · Napkin AI", S + 3.7, "a-b", dy=-10, rot=-2)
+    stamp = f'<div class="stamp" style="--d:{f(S + 4.3)};left:1170px;top:800px">Lost the nuance</div>'
+    body.append(scene(X[2], X[3], "kl", txt + grid + napkin + stamp, cz=1.05, ox="75%", oy="35%"))
+    body.append(wipe(W[3], ["var(--yellow)", "var(--build)", "var(--learn)"]))
+
+    # ---------- 5. Chapter 3 ----------
+    S = X[3]
+    txt = chapter_text(S, 3, "Chapter 3 · Weeks 10–12", "Building and | comparing",
+                       "I turned 2D art into 3D and built a playable game, then gave the same prompt to a second tool.", S + 7.4,
+                       '<small>DISCOVERY 03</small><b>The best tools let me make changes myself.</b>'
+                       '<p><em>“Sometimes it\'s easier to just do something</em> than try to explain to AI what I want it to do.” — Astrocade, Week 12</p>')
+    # Part A: linocut morphs into the 3D model (circular reveal), then exits
+    morph = (f'<div class="part" style="--o:{f(S + 4.4)}">'
+             f'<div class="pos" style="left:1010px;top:150px;width:700px;height:760px;--dx:-20px;--dy:-10px">'
+             f'<div class="card a-pop" style="--d:{f(S + .7)};background:#E8DCC4"><img src="{I["linocut"]}" alt="">'
+             f'<div class="label">2D linocut-style art</div>'
+             f'<div class="morph" style="--d:{f(S + 2.2)};--cx:50%;--cy:40%;background:#1a1a1a"><img src="{I["model3d"]}" alt="" style="width:100%;height:100%;object-fit:contain"><div class="label"><span>Wk 10</span> · MeshyAI 3D model</div></div>'
+             f'</div></div></div>')
+    # Part B: same prompt, two tools; then the camera pushes in on Astrocade's sliders
+    zx, zy = 1850, 990
+    partB = (f'<div class="part" style="--o:{f(S + 6.6)}">'
+             + card(860, 150, 620, 347, I["rosebud"], "<span>Wk 11</span> · Rosebud", S + 4.7, "a-l", dx=-15)
+             + f'<div class="vs" style="--d:{f(S + 5.3)};left:1540px;top:290px">Same<br>prompt</div></div>'
+             f'<div class="zoom" style="--d:{f(S + 6.5)};--zs:1.4;--zx:{zx:.0f}px;--zy:{zy:.0f}px">'
+             + card(1230, 470, 620, 520, I["astro"], "<span>Wk 12</span> · Astrocade", S + 5.0, "a-b", dx=-10)
+             + f'<div class="ringbox" style="--d:{f(S + 6.9)};left:{1230 + 620 * .52:.0f}px;top:{470 + 520 * .07:.0f}px;width:{620 * .46:.0f}px;height:{520 * .52:.0f}px"></div></div>'
+             f'<div class="cap2" style="--d:{f(S + 7.6)};left:1080px;top:960px">Built-in sliders: speed, lives, air traffic</div>')
+    body.append(scene(X[3], X[4], "kb", txt + morph + partB, cz=1.03, ox="60%", oy="50%"))
+    body.append(wipe(W[4], ["var(--build)", "var(--organize)", "var(--mint)"]))
+
+    # ---------- 6. Chapter 4 ----------
+    S = X[4]
+    txt = chapter_text(S, 4, "Chapter 4 · Weeks 13–15", "AI for | everyday life",
+                       "Turning a brain dump into tasks, and using AI to <b>discover</b> art instead of generating it.", S + 4.5,
+                       '<p style="margin:0;font-size:24px"><em>“What if we put more thought into how AI could help people with things they struggle with</em> in their everyday lives?” — Goblin Tools, Week 14</p>')
+    items = ["Finish my last two AI journals", "Get the leadership forum polls ready", "Pick up my dog's medicine", "Put up the Christmas tree", "Call my mom to check in"]
+    lis = "".join(f'<li><i style="--d:{f(S + 1.6 + i * .32)}"></i><span style="--d:{f(S + 1.6 + i * .32)}">{x}</span></li>' for i, x in enumerate(items))
+    todo = (f'<div class="pos" style="left:860px;top:150px;width:460px;--dy:-15px"><div class="todo a-r" style="--d:{f(S + .8)}">'
+            f'<h4>Goblin Tools · Compiler</h4><h3>My brain dump → tasks</h3><ul>{lis}</ul></div></div>')
+    syv = (f'<div class="pos" style="left:1360px;top:130px;width:490px;--dy:-20px">'
+           f'<div class="ph a-pop" style="--d:{f(S + 2.3)};width:250px;margin:0 auto"><img src="{I["dog"]}" alt=""></div>'
+           f'<div class="down a-up" style="--d:{f(S + 2.9)}">↓ Share Your View matched it to ↓</div>'
+           f'<div class="ph" style="animation:wipeD 1.1s {f(S + 3.2)} var(--expo) both"><img src="{I["painting"]}" alt=""></div>'
+           f'<p class="pcap a-up" style="--d:{f(S + 3.8)}"><b>Dawn—Hunter with Dog</b>, Henri Joseph Harpignies, 1882</p></div>')
+    body.append(scene(X[4], X[5], "ko", txt + todo + syv, cz=1.05, ox="70%", oy="40%"))
+    body.append(wipe(W[5], ["var(--mint)", "var(--pink)", "var(--learn)"]))
+
+    # ---------- 7. Outro ----------
+    S = X[5]
+    h2, t = kin("Next: as a UX/UI designer, | I'll use AI to…", S + .15, .07)
+    bars = "".join(f'<div style="--d:{f(t + .2 + i * .3)};--c:{c}">{x}</div>' for i, (x, c) in enumerate(
+        [("Prototype earlier, not just faster.", "var(--pink)"), ("Keep the creative direction my own.", "var(--yellow)"), ("Design for different levels of support.", "var(--mint)")]))
+    c1, t2 = kin("Generating something isn't the same | as knowing how to | *create something good.*", S + 3.9, .09)
+    body.append(scene(X[5], END + 1, "",
+                      f'<div class="part" style="--o:{f(S + 3.3)}"><div class="ahead"><h2>{h2}</h2><div class="bars">{bars}</div></div></div>'
+                      f'<div class="closing"><p>{c1}</p><div class="sig a-up" style="--d:{f(t2 + .6)}"><b>Jess Boyd</b> · My Semester with AI · Fall 2026</div></div>',
+                      cz=1.04, ox="30%", oy="40%"))
+
+    html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    html = html.replace("{{FONTS}}", font_css()).replace("{{BODY}}", "\n".join(body)).replace("{{DUR}}", str(END))
     out = os.path.join(HERE, "motion.html")
     open(out, "w", encoding="utf-8").write(html)
-    print(out, f"{os.path.getsize(out)/1e6:.1f} MB")
+    print(out, f"{os.path.getsize(out)/1e6:.1f} MB, {END}s")
 
 
 if __name__ == "__main__":

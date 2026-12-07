@@ -1,16 +1,17 @@
 // Render motion.html frame-by-frame (deterministic) and encode to MP4 with ffmpeg.
-// Usage: node motion/render.js [--seconds 50] [--fps 30] [--stills 1,10,20]
+// Usage: node motion/render.js [--seconds N (default: body data-duration)] [--fps 30] [--stills 1,10,20]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') && a.push([v.slice(2), arr[i + 1]]), a), []));
-const SECONDS = +(args.seconds || 50), FPS = +(args.fps || 30);
+const FPS = +(args.fps || 30);
 const HERE = __dirname;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(HERE, 'motion.html'), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
+  const SECONDS = +(args.seconds || await page.evaluate(() => document.body.dataset.duration));
   const seek = ms => page.evaluate(t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }), ms);
   if (args.stills) {
     for (const s of args.stills.split(',')) {
@@ -21,7 +22,7 @@ const HERE = __dirname;
   }
   const out = path.join(HERE, 'Jess-Boyd-AI-Journey-in-Motion.mp4');
   const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'inherit'] });
-  const N = SECONDS * FPS;
+  const N = Math.round(SECONDS * FPS);
   for (let f = 0; f < N; f++) {
     await seek(f * 1000 / FPS);
     const buf = await page.screenshot({ type: 'png' });  // lossless, keeps the exact site background color
