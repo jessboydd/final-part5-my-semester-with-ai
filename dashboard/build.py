@@ -105,7 +105,7 @@ def tool_card(t):
           <div class="con"><h4>Where it fell short</h4><p>{t["short"]}</p></div>
         </div>
         <blockquote>{t["lesson"]}</blockquote>
-        <p class="best"><b>Best for:</b> {t["best"]}</p>
+        <p class="best"><b>I'd recommend it for:</b> {t["best"]}</p>
       </div>
       <div class="col-shots">{shots}</div>
     </div>
