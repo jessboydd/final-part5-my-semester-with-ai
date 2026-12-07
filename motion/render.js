@@ -1,5 +1,5 @@
 // Render motion.html frame-by-frame (deterministic) and encode to MP4 with ffmpeg.
-// Usage: node motion/render.js [--seconds N (default: body data-duration)] [--fps 30] [--stills 1,10,20]
+// Usage: node motion/render.js [--seconds N (default: body data-duration)] [--fps 30] [--stills 1,10,20] [--scale 2 (supersample, full render default)]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -8,7 +8,7 @@ const FPS = +(args.fps || 30);
 const HERE = __dirname;
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: +(args.scale || (args.stills ? 1 : 2)) });
   await page.goto('file://' + path.join(HERE, 'motion.html'), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const SECONDS = +(args.seconds || await page.evaluate(() => document.body.dataset.duration));
@@ -21,7 +21,7 @@ const HERE = __dirname;
     await browser.close(); return;
   }
   const out = path.join(HERE, 'Jess-Boyd-AI-Journey-in-Motion.mp4');
-  const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-vf', 'scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'inherit'] });
   const N = Math.round(SECONDS * FPS);
   for (let f = 0; f < N; f++) {
     await seek(f * 1000 / FPS);

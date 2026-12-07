@@ -101,8 +101,8 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 @keyframes dropIn{from{opacity:0;transform:translateY(-120px) rotate(-4deg)}to{opacity:1;transform:none}}
 .phase small{display:block;width:fit-content;font-size:14px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:10px}
 
-.dgrid{position:absolute;left:870px;top:110px;width:980px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.dg{position:relative;aspect-ratio:1.833;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dg{position:relative;aspect-ratio:1.833;border-radius:14px;overflow:hidden}
 .dg img{width:100%;height:100%;object-fit:contain;display:block}
 .dimmer{position:absolute;inset:0;background:var(--bg);opacity:0;animation:dimIn .6s var(--d) ease both}
 @keyframes dimIn{to{opacity:.68}}
@@ -116,16 +116,16 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .ringbox{position:absolute;border:7px solid var(--create);border-radius:16px;z-index:4;animation:popIn .6s var(--d) var(--spring) both}
 .cap2{position:absolute;font-family:var(--d);font-size:26px;font-weight:600;color:#fff;background:var(--create);padding:12px 22px;border-radius:999px;white-space:nowrap;z-index:6;animation:popIn .6s var(--d) var(--spring) both}
 
-.todo{width:100%;background:#fff;border-radius:30px;padding:28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.12)}
-.todo h4{display:inline-block;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--organize)}
+.todo{position:absolute;inset:0;background:#fff;padding:22px 26px}
+.todo h4{display:inline-block;font-size:15px;color:var(--ink);font-weight:600;padding:4px 12px;border-radius:999px;background:var(--organize)}
 .todo h3{font-size:30px;font-weight:600;letter-spacing:-.8px;margin:10px 0 14px}
 .todo li{list-style:none;display:flex;gap:14px;align-items:center;font-size:23px;font-weight:500;padding:12px 0;border-top:1.5px solid #EEECE6}
 .todo li i{flex:none;width:32px;height:32px;border-radius:10px;border:3px solid #C9C6BE;animation:tick .45s var(--d) var(--spring) both}
 @keyframes tick{0%{background:transparent}50%{transform:scale(1.35)}100%{background:var(--green);border-color:var(--green);transform:none}}
 .todo li span{animation:strike .4s var(--d) ease both}
 @keyframes strike{to{color:#9A978F}}
-.ph{border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.14)}
-.ph img{width:100%;display:block}
+.ph{border-radius:16px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .down{font-family:var(--d);font-size:22px;font-weight:600;text-align:center;margin:12px 0}
 .pcap{font-size:18px;color:var(--body);margin-top:10px;line-height:1.35}
 .pcap b{color:var(--ink);font-weight:600}
@@ -140,6 +140,42 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .closing p{font-family:var(--d);font-size:104px;font-weight:700;letter-spacing:-5px;line-height:1.04}
 .sig{font-family:var(--d);font-size:30px;font-weight:500;color:var(--muted);margin-top:70px}
 .sig b{color:var(--ink);font-weight:600}
+
+/* ===== tool cards: every screenshot sits in its tool's colored card, like the dashboard ===== */
+.tc{position:relative;width:100%;background:var(--k);color:var(--kf);border-radius:30px;padding:12px;
+  box-shadow:0 40px 80px -30px rgba(20,20,20,.45),0 10px 24px rgba(20,20,20,.08)}
+.tc .hd{height:62px;display:flex;align-items:center;gap:12px;padding:0 8px 10px}
+.tc .wk{font-family:var(--d);font-size:16px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);white-space:nowrap}
+.tc .nm{font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.8px;white-space:nowrap}
+.tc .pl{margin-left:auto;font-size:15px;font-weight:600;border:2px solid currentColor;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tc .im{position:relative;border-radius:20px;overflow:hidden;background:#141414}
+.tc .im>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tc .im::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-110%);animation:sheen 1.2s var(--sd) cubic-bezier(.5,0,.3,1) both}
+@keyframes sheen{to{transform:translateX(110%)}}
+.morph img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.syv{position:absolute;inset:0;background:#fff;padding:0 0 0}
+.syv .ph:last-of-type{border-radius:0}
+.syv .pcap{padding:0 18px;color:var(--body)}
+.syv .down{color:var(--ink)}
+.dgrid .label{font-size:16px;padding:6px 12px;left:10px;bottom:10px}
+.dgrid .badge{font-size:16px;padding:7px 12px;right:10px;top:10px}
+
+/* ===== intro: stacked week tabs ===== */
+.stackwrap{position:absolute;inset:0;clip-path:inset(86px 0 0 0);animation:off .7s var(--o) cubic-bezier(.7,0,.84,0) both}
+@keyframes off{to{transform:translateX(120%) rotate(5deg)}}
+.stack{position:absolute;left:360px;top:150px;width:1200px;animation:pan 2.9s .35s cubic-bezier(.65,0,.35,1) both}
+@keyframes pan{to{translate:0 -2510px}}
+.tab{position:absolute;left:0;width:1200px;height:280px;border-radius:44px;background:var(--k);color:var(--kf);padding:34px 48px;
+  box-shadow:0 -14px 40px rgba(20,20,20,.14);animation:tabIn .8s var(--d) var(--expo) both}
+@keyframes tabIn{from{opacity:0;transform:translateY(460px) rotate(6deg)}to{opacity:1;transform:none}}
+.tab .r1{display:flex;justify-content:space-between;font-size:28px;font-weight:500;padding-right:130px}
+.tab b{display:block;font-size:80px;font-weight:700;letter-spacing:-3.2px;line-height:1;margin-top:12px}
+.tab .pls{display:flex;gap:12px;margin-top:22px}
+.tab .pls span{border:2.5px solid currentColor;border-radius:999px;padding:6px 20px;font-size:24px;font-weight:500}
+.tab .go{position:absolute;right:48px;top:46px;width:92px;height:92px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.cats{display:flex;gap:12px;margin-top:40px}
+.cat{font-family:var(--d);font-size:26px;font-weight:600;padding:12px 24px;border-radius:999px;background:var(--k);color:var(--kf);animation:popIn .6s var(--d) var(--spring) both}
+.cat em{font-style:normal;opacity:.7;margin-left:4px}
 </style></head>
 <body data-duration="{{DUR}}">
 <div class="brand"><span><b>Jess Boyd</b> · My Semester with AI</span><span>Fall 2026</span></div>
