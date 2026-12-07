@@ -161,7 +161,7 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .dgrid .badge{font-size:16px;padding:7px 12px;right:10px;top:10px}
 
 /* ===== intro: stacked week tabs ===== */
-.stackwrap{position:absolute;inset:0;clip-path:inset(86px 0 0 0);animation:off .7s var(--o) cubic-bezier(.7,0,.84,0) both}
+.stackwrap{position:absolute;inset:0;animation:off .7s var(--o) cubic-bezier(.7,0,.84,0) both}
 @keyframes off{to{transform:translateX(120%)}}
 .stack{position:absolute;left:360px;top:150px;width:1200px;animation:pan 2.9s .35s cubic-bezier(.65,0,.35,1) both}
 @keyframes pan{to{translate:0 -2510px}}
@@ -178,7 +178,6 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .cat em{font-style:normal;opacity:.7;margin-left:4px}
 </style></head>
 <body data-duration="{{DUR}}">
-<div class="brand"><span><b>Jess Boyd</b> · My Semester with AI</span><span>Fall 2026</span></div>
 <div class="progress"><i></i></div>
 {{BODY}}
 </body></html>
