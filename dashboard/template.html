@@ -143,6 +143,20 @@ blockquote::before{content:"“";display:block;font-size:46px;line-height:.6;mar
 .tnm{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.4px;line-height:1.1;margin:8px 0 6px}
 .tstar{color:#E0A100}
 .tms{font-size:13px;line-height:1.4;color:var(--muted)}
+.tl li{display:flex;flex-direction:column;gap:6px}
+.tl li>a:first-child{flex:1}
+.tl a.tproj,.tproj-key{display:block;height:auto;transition:none;font-family:var(--display);font-size:12.5px;font-weight:600;line-height:1.2;padding:7px 11px;border-radius:12px;background:#141414;color:#fff;text-decoration:none}
+.tl a.tproj:hover{background:#3D5AFE;transform:none;box-shadow:none}
+.tproj-key{display:inline-block;padding:3px 9px;border-radius:999px}
+.support{margin-top:28px;background:#fff;border-radius:28px;padding:24px 24px 26px}
+.support h3{font-size:26px;font-weight:700;letter-spacing:-.8px}
+.sp-intro{color:var(--muted);font-size:15px;margin:6px 0 16px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sp{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:18px;padding:14px 16px 16px}
+.sp-wk{font-size:12.5px;font-weight:600;color:var(--muted)}
+.sp b{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.4px}
+.sp p{font-size:14px;line-height:1.45;color:var(--body,#3E3C39);flex:1;margin:0}
+.sp-link{font-size:14px;font-weight:600;color:#141414}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend i{width:12px;height:12px;border-radius:50%}
@@ -307,12 +321,13 @@ dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border
   <div class="howto"><span><b>Click a card</b> to open its details</span><span><b>Filter</b> by how I used each tool</span><span><b>Click a screenshot</b> to enlarge it</span><span><b>★ Favorite</b> = one of my three favorites</span></div>
   <div class="filters" role="toolbar" aria-label="Filter tools">{{FILTERS}}<button class="ctrl" id="toggleAll">Expand all</button></div>
   <div class="grid" id="grid">{{CARDS}}</div>
+  {{SUPPORT}}
 </section>
 
 <section id="timeline">
-  <div class="sec-h"><div><span class="kick">Semester Timeline</span><h2>How my approach<br>changed</h2></div><p>One tool per journal week, with the discovery that stuck with me most. Click a week to jump to that tool.</p></div>
+  <div class="sec-h"><div><span class="kick">Semester Timeline</span><h2>How my approach<br>changed</h2></div><p>One tool per journal week, with the discovery that stuck with me most. Click a week to jump to that tool, or a Project tag to jump to that project.</p></div>
   {{TIMELINE}}
-  <div class="legend">{{LEGEND}}<span><span style="color:#E0A100">★</span> Favorite</span></div>
+  <div class="legend">{{LEGEND}}<span><span style="color:#E0A100">★</span> Favorite</span><span><span class="tproj-key">Project</span> A featured project from that week</span></div>
 </section>
 
 <section id="projects">

@@ -312,3 +312,27 @@ APPLY = [
     ("Design for different levels of support",
      "Goblin Tools showed how much AI can help with everyday struggles. Products could adapt to how much support each person needs."),
 ]
+
+
+# Supporting tools: used inside the weekly experiments, not a journal week of their own.
+# Facts from research/journal-notes.md. "url" = official site; "ref" = the weekly tool card it ran inside.
+SUPPORT = [
+    {"name": "ChatGPT", "url": "https://chatgpt.com", "weeks": "Weeks 2, 8, 10",
+     "used": "Wrote my Suno lyrics, condensed the leadership article for Napkin, and made the linocut-style illustration for MeshyAI."},
+    {"name": "Google Gemini", "url": "https://gemini.google.com", "weeks": "Week 2",
+     "used": "Made the summary I started my Suno lyrics from."},
+    {"name": "UX Pilot", "url": "https://uxpilot.ai", "weeks": "Week 4",
+     "used": "Prototyped my LEGO Little Learners concept. It made a design plan first, and the quality was better than Stitch's."},
+    {"name": "Google Stitch", "url": "https://stitch.withgoogle.com", "weeks": "Week 4",
+     "used": "Prototyped the same LEGO Little Learners concept, for comparison with UX Pilot."},
+    {"name": "Nano Banana Pro", "ref": "firefly", "inside": "Adobe Firefly", "weeks": "Week 9",
+     "used": "The Gemini model inside Firefly that turned my portrait into an oil painting."},
+    {"name": "Veo 3.1 Fast", "ref": "firefly", "inside": "Adobe Firefly", "weeks": "Week 9",
+     "used": "Turned my Firefly images into video. The style didn't always carry over."},
+    {"name": "MiniMax H3", "ref": "hedra", "inside": "Hedra", "weeks": "Week 5",
+     "used": "The video model inside Hedra. H3 Max cost more credits than I had, so I switched to H3."},
+]
+
+# Weeks on the timeline that also mark a featured project: week -> (project id, short label)
+PROJECT_WEEKS = {4: ("lego", "LEGO Little Learners"), 10: ("meshy-3d", "Linocut → 3D"),
+                 11: ("dragon-air", "Dragon Air"), 12: ("dragon-air", "Dragon Air")}

@@ -9,7 +9,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import CATEGORIES, TOOLS, PHASES, MILESTONES, PROJECTS, TAKEAWAYS, APPLY  # noqa
+from content import CATEGORIES, TOOLS, PHASES, MILESTONES, PROJECTS, TAKEAWAYS, APPLY, SUPPORT, PROJECT_WEEKS  # noqa
 
 SRC = os.path.join(ROOT, "assets", "journal-screenshots")
 FONTS = os.path.join(ROOT, "assets", "fonts")
@@ -123,8 +123,10 @@ def timeline():
         t = by_week[w]
         c = CATEGORIES[t["cat"]]
         star = ' <span class="tstar" title="Favorite">★</span>' if t.get("fav") else ""
-        items.append(f'''<li style="--cc:{c["color"]}"><a href="#tool-{t["id"]}" data-open="{t["id"]}">
-  <span class="twk"><i></i>Wk {w}</span><span class="tnm">{short_name(t)}{star}</span><span class="tms">{MILESTONES[w]}</span></a></li>''')
+        pw = PROJECT_WEEKS.get(w)
+        proj = f'<a class="tproj" href="#{pw[0]}">Project: {pw[1]} ↓</a>' if pw else ""
+        items.append(f'''<li class="{"has-proj" if pw else ""}" style="--cc:{c["color"]}"><a href="#tool-{t["id"]}" data-open="{t["id"]}">
+  <span class="twk"><i></i>Wk {w}</span><span class="tnm">{short_name(t)}{star}</span><span class="tms">{MILESTONES[w]}</span></a>{proj}</li>''')
     phases = "".join(f'<div class="phase" style="--pc:{PHASE_COLORS[i]}"><span class="pn">0{i+1}</span><span class="pw">{p["weeks"]}</span>'
                      f'<b>{p["title"]}</b><p>{p["text"]}</p></div>' for i, p in enumerate(PHASES))
     return f'<div class="phases">{phases}</div><ol class="tl">{"".join(items)}</ol>'
@@ -159,6 +161,18 @@ def project(p, i):
 </article>'''
 
 
+def support():
+    items = []
+    for x in SUPPORT:
+        if x.get("url"):
+            link = f'<a class="sp-link" href="{x["url"]}" target="_blank" rel="noopener">Visit site ↗</a>'
+        else:
+            link = f'<a class="sp-link" href="#tool-{x["ref"]}" data-open="{x["ref"]}">Inside {x["inside"]} ↑</a>'
+        items.append(f'<div class="sp"><span class="sp-wk">{x["weeks"]}</span><b>{x["name"]}</b><p>{x["used"]}</p>{link}</div>')
+    return ('<div class="support"><h3>Also used along the way</h3><p class="sp-intro">These AI tools didn\'t get their own journal week, '
+            'but I used them inside my weekly experiments.</p><div class="sp-grid">' + "".join(items) + '</div></div>')
+
+
 TK_COLORS = [("#FF5B37", "#fff"), ("#3D5AFE", "#fff"), ("#DDF247", "#141414")]
 AP_COLORS = ["#FFA3E0", "#FFC845", "#A6E8C8", "#C9B6FF"]
 
@@ -175,6 +189,7 @@ def build():
     out = (tpl.replace("{{FONTS}}", font_css())
               .replace("{{FILTERS}}", filters)
               .replace("{{CARDS}}", "".join(tool_card(t) for t in TOOLS))
+              .replace("{{SUPPORT}}", support())
               .replace("{{TIMELINE}}", timeline())
               .replace("{{LEGEND}}", legend)
               .replace("{{PROJECTS}}", "".join(project(p, i + 1) for i, p in enumerate(PROJECTS)))
