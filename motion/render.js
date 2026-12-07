@@ -12,7 +12,18 @@ const HERE = __dirname;
   await page.goto('file://' + path.join(HERE, 'motion.html'), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const SECONDS = +(args.seconds || await page.evaluate(() => document.body.dataset.duration));
-  const seek = ms => page.evaluate(t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }), ms);
+  // Seek every CSS animation, then show the matching frame of each video clip (image sequence).
+  const seek = ms => page.evaluate(async t => {
+    document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; });
+    await Promise.all([...document.querySelectorAll('img.clipseq')].map(im => {
+      const n = +im.dataset.n, fps = +im.dataset.fps;
+      const i = Math.min(n, Math.max(1, Math.floor((t / 1000 - +im.dataset.t0) * fps) + 1));
+      const src = `${im.dataset.dir}/${String(i).padStart(4, '0')}.jpg`;
+      if (im.getAttribute('src') === src) return null;
+      im.setAttribute('src', src);
+      return im.decode().catch(() => {});
+    }));
+  }, ms);
   if (args.stills) {
     for (const s of args.stills.split(',')) {
       await seek(+s * 1000);

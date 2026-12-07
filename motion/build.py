@@ -5,7 +5,7 @@ All visuals are Jess Boyd's own journal screenshots. Text comes from the journal
 Every animated element gets an absolute start time (--d); render.js seeks all
 CSS animations frame by frame, so the output is deterministic.
 """
-import base64, io, os, sys
+import base64, glob, io, os, subprocess, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +107,28 @@ def tc(tid, x, y, w, t, inner, ih, anim="a-r", dx=0, dy=0, z=1, name=None):
             f'<div class="im" style="height:{ih:.0f}px">{inner}</div></div></div>'), h
 
 
+CLIP_FPS = 30
+
+
+def clip(name, t0):
+    """A video clip from motion/clips/<name>.mp4 (Jess's own recordings), shown as an image sequence.
+    Frames are extracted once into motion/clips/frames/<name>/ (git-ignored); render.js swaps the
+    frame for every rendered frame, so the clip stays in sync with the animation. Returns (html, aspect)."""
+    src = os.path.join(HERE, "clips", f"{name}.mp4")
+    out = os.path.join(HERE, "clips", "frames", name)
+    if not glob.glob(os.path.join(out, "*.jpg")) or os.path.getmtime(src) > os.path.getmtime(out):
+        os.makedirs(out, exist_ok=True)
+        for old in glob.glob(os.path.join(out, "*.jpg")):
+            os.remove(old)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", f"fps={CLIP_FPS}", "-q:v", "2",
+                        os.path.join(out, "%04d.jpg")], check=True)
+    frames = sorted(glob.glob(os.path.join(out, "*.jpg")))
+    w, h = Image.open(frames[0]).size
+    html = (f'<img class="clipseq" src="clips/frames/{name}/0001.jpg" alt="" data-dir="clips/frames/{name}" '
+            f'data-n="{len(frames)}" data-t0="{t0:.3f}" data-fps="{CLIP_FPS}">')
+    return html, w / h
+
+
 def shot(tid, key, x, y, w, t, **kw):
     """Tool card holding one screenshot at its exact aspect ratio (no letterboxing, no cropping)."""
     src, ar = I[key]
@@ -178,9 +200,15 @@ def build():
                        "A pop-punk song, a medieval Cyclops comedy, and my dogs telling a joke.", S + 4.3,
                        '<small>DISCOVERY 01</small><b>Prompting is really creative direction.</b>'
                        '<p><em>“More words didn\'t necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p>')
-    c1, h1 = shot("openart", "openart", 860, 110, 990, S + .8, dx=-40, dy=10)
-    c2, _ = shot("suno", "suno", 880, 110 + h1 + 30, 470, S + 1.25, anim="a-b", dx=30, dy=-20, z=2)
-    c3, _ = shot("hedra", "obi", 1575, 110 + h1 + 14, 255, S + 1.7, dx=-20, dy=-30, z=3)
+    # OpenArt plays Jess's actual Cyclops video (eye close-up -> poke -> run)
+    oa_html, oa_ar = clip("openart-cyclops", S + 1.1)
+    c1, h1 = tc("openart", 860, 110, 990, S + .8, oa_html, (990 - PAD * 2) / oa_ar, dx=-40, dy=10)
+    row = 110 + h1 + 26
+    avail = 1000 - row - PAD * 2 - HD            # image height that still fits above the progress bar
+    sw = min(470, avail * I["suno"][1] + PAD * 2)
+    hw = min(255, avail * I["obi"][1] + PAD * 2)
+    c2, _ = shot("suno", "suno", 880, row, sw, S + 1.25, anim="a-b", dx=30, dy=-20, z=2)
+    c3, _ = shot("hedra", "obi", 1850 - hw, row, hw, S + 1.7, dx=-20, dy=-30, z=3)
     cards = c1 + c2 + c3
     body.append(scene(X[1], X[2], "kc", txt + cards, cz=1.05, ox="70%", oy="50%"))
     body.append(wipe(W[2], ["var(--pink)", "var(--create)", "var(--yellow)"]))
@@ -220,9 +248,11 @@ def build():
     # Part B: same prompt, two tools; then the camera pushes in on Astrocade's sliders
     rb, _ = shot("rosebud", "rosebud", 860, 120, 620, S + 4.7, anim="a-l", dx=-15)
     aw = 620
-    ah = (aw - PAD * 2) / I["astro"][1]
-    ring = f'<div class="ringbox" style="--d:{f(S + 6.9)};left:52%;top:7%;width:46%;height:52%"></div>'
-    ac, ach = tc("astrocade", 1230, 1000 - (PAD * 2 + HD + ah), aw, S + 5.0, f'<img src="{I["astro"][0]}" alt="">{ring}', ah, anim="a-b", dx=-10, z=2, name="Astrocade")
+    # Astrocade plays Jess's actual gameplay recording (dragon dodging planes, ATC messages, sliders)
+    as_html, as_ar = clip("astrocade-gameplay", S + 5.2)
+    ah = (aw - PAD * 2) / as_ar
+    ring = f'<div class="ringbox" style="--d:{f(S + 6.9)};left:51%;top:13%;width:48%;height:47%"></div>'
+    ac, ach = tc("astrocade", 1230, 1000 - (PAD * 2 + HD + ah), aw, S + 5.0, f'{as_html}{ring}', ah, anim="a-b", dx=-10, z=2, name="Astrocade")
     partB = (f'<div class="part" style="--o:{f(S + 6.6)}">{rb}'
              f'<div class="vs" style="--d:{f(S + 5.3)};left:1545px;top:200px">Same<br>prompt</div></div>'
              f'<div class="zoom" style="--d:{f(S + 6.5)};--zs:1.4;--zx:1850px;--zy:1000px">{ac}</div>'
