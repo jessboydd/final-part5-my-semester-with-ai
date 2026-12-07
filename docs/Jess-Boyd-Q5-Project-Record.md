@@ -271,6 +271,7 @@ This document only reports what happened in our conversation and what is in the 
 | 22 | Dec 7 | Infographic Weeks 6–9 text changed to "Polished output still missed important details."; the four "how I'll use AI" titles now match the dashboard word for word in all three pieces (the video now shows all four); very light soft shadows added back to the video's cards, discovery box, stamp, and tabs | Consistency check after the edits; you approved fixes 1 and 2, kept the dashboard shadows, and asked for very light shadows in the video |
 | 23 | Dec 7 | Video: removed the "Jess Boyd · My Semester with AI · Fall 2026" header from the top of every scene; the signature stays on the closing frame | Your request |
 | 24 | Dec 7 | Video: removed the large 01–04 chapter numbers; the "Chapter N · Weeks" tag still carries the numbering | You found the big numbers odd; they repeated the chapter tag and were cropped at the bottom edge |
+| 25 | Dec 7 | Dashboard: removed the divider lines under the header, above each section heading, and above the footer (comparison-table row lines and outlined chips/buttons kept) | Your request |
 
 ---
 
