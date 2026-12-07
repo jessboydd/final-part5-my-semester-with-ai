@@ -205,7 +205,7 @@ This document only reports what happened in our conversation and what is in the 
   - Built all of these from your journals and labeled them as my wording.
 - **Design:**
   - Built the style test, the two layout options and the mobile previews.
-  - Applied the approved direction to all three pieces: the off-white #F3F1EC background, the category colors (orange-red, cobalt, lime, lilac), Outfit and Figtree.
+  - Applied the approved direction to all three pieces: the off-white #F3F1EC background (changed on Dec 7 to a cleaner near-white, #F8F8F6), the category colors (orange-red, cobalt, lime, lilac), Outfit and Figtree.
 - **Coding:**
   - Wrote the Python build scripts that embed images and fonts in self-contained HTML.
   - Wrote the dashboard's interactions (expand, filter, expand all, timeline-to-card, lightbox) and its responsive CSS.
