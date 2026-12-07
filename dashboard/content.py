@@ -22,6 +22,8 @@ TOOLS = [
         "best": "Creating a fun, personalized gift for someone, like the pop-punk song I made for my husband! I would go into it with an idea of the musical style you want.",
         "imgs": [("w02-suno-workspace", "Suno Create workspace with my generated versions"),
                  ("w02-suno-coverart", "Cover art Suno generated for the song")],
+        "clips": [("My favorite Suno results, part 1", "88d3a9dd006a451f843ce77ed86df777"),
+                  ("My favorite Suno results, part 2", "25a71ba5ef4142578448e648f8907dee")],
     },
     {
         "id": "notebooklm", "name": "Google NotebookLM", "week": 3, "date": "Sept 10", "cat": "learn", "fav": True,
@@ -48,6 +50,8 @@ TOOLS = [
         "best": "Exploring story ideas or experimenting with different visual styles. I found that being more intentional with my wording was more helpful than writing a lengthy prompt.",
         "imgs": [("w04-openart-prompt-images", "Reference images used to direct the scene"),
                  ("w04-openart-b", "Generating the Cyclops scene in OpenArt")],
+        "clips": [("My first OpenArt attempt", "3caf855497d243a1af44be2a1314a16f"),
+                  ("Additional attempts and how I explored them", "31a48eeaa4e9437ca0969f769f0dbf5c")],
     },
     {
         "id": "hedra", "name": "Hedra", "week": 5, "date": "Oct 15", "cat": "create",
@@ -61,6 +65,7 @@ TOOLS = [
         "best": "Having some fun bringing photos or characters to life. I'd be mindful of how quickly you can go through your credits, especially if you're experimenting.",
         "imgs": [("w05-hedra-obi-penny", "The original photo of Obi and Penny"),
                  ("w05-hedra-b", "Hedra's generated video")],
+        "clips": [("Hedra chicken joke with Obi and Penny", "aa9e46231ea54cf7b46d5883ebc197ab")],
     },
     {
         "id": "elevenlabs", "name": "ElevenLabs", "week": 6, "date": "Oct 14 & 18", "cat": "create",
@@ -250,6 +255,9 @@ PROJECTS = [
                  ("w11-rosebud-final", "Final Rosebud version"),
                  ("w12-astrocade-game", "Astrocade version"),
                  ("w12-astrocade-settings", "Astrocade's adjustable settings")],
+        "clips": [("Dragon Air in Rosebud, part 1", "2d3e04a0a3da452bb1b5fa9b1d534557"),
+                  ("Dragon Air in Rosebud, part 2", "6e427f34a187488fae3fd2fbe4892d06"),
+                  ("Dragon Air in Astrocade", "1842d88c3cfd4ad6be64a31e12800fb9")],
         "links": [("Rosebud Loom recording", "https://www.loom.com/share/2d3e04a0a3da452bb1b5fa9b1d534557"),
                   ("Astrocade Loom recording", "https://www.loom.com/share/1842d88c3cfd4ad6be64a31e12800fb9")],
     },
