@@ -267,6 +267,7 @@ This document only reports what happened in our conversation and what is in the 
 | 18 | Dec 7 | Tool Directory intro changed from "Every description comes from my own testing, not marketing copy…" to "Each card starts with what the tool does, then what I used it for, what worked, where it fell short, and what I learned from my own testing." | The old line overclaimed: each card's "what it is" line is a neutral product description, not from your testing. You chose option A |
 | 19 | Dec 7 | Background changed from warm off-white #F3F1EC to near-white #F8F8F6 in all three pieces; warm grays neutralized | Your request for a slightly more white look; you approved the result |
 | 20 | Dec 7 | Accuracy fixes: Takeaway 02 ("My own judgment is what caught them"; Firefly "didn't always keep the style"); Astrocade "art and music I preferred"; LEGO visual-references cause corrected; MeshyAI quote completed; infographic Judgment line; video badge "Less obviously AI" (no quotation marks) and checklist "Finish my AI journals" | The accuracy audit against your journals found these lines overstated or misquoted them; you approved fixes 1–7 and 11, kept Rosebud in Takeaway 01 and the course name as is |
+| 21 | Dec 7 | Video: removed all drop shadows; every card, stamp, and transition bar now sits straight (no tilted cards, no slanted wipes, no rotation in entrance animations) | Your request: no drop shadows, no off-angled image cards or graphics |
 
 ---
 

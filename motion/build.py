@@ -94,14 +94,14 @@ HD = 62   # tool-card header height
 PAD = 12  # tool-card padding
 
 
-def tc(tid, x, y, w, t, inner, ih, anim="a-r", dx=0, dy=0, rot=0, z=1, name=None):
+def tc(tid, x, y, w, t, inner, ih, anim="a-r", dx=0, dy=0, z=1, name=None):
     """A screenshot framed in its tool's colored card (same look as the dashboard cards).
     inner = html for the image area; ih = image-area height. Returns (html, card height)."""
     tool = T[tid]
     cat = CATEGORIES[tool["cat"]]["label"]
     pill = f'<span class="pl">{cat}</span>' if w >= 420 else ""
     h = PAD * 2 + HD + ih
-    return (f'<div class="pos" style="left:{x}px;top:{y}px;width:{w}px;--dx:{dx}px;--dy:{dy}px;rotate:{rot}deg;z-index:{z}">'
+    return (f'<div class="pos" style="left:{x}px;top:{y}px;width:{w}px;--dx:{dx}px;--dy:{dy}px;z-index:{z}">'
             f'<div class="tc {K[tool["cat"]]} {anim}" style="--d:{f(t)};--sd:{f(t + .55)}">'
             f'<div class="hd"><span class="wk">Wk {tool["week"]}</span><span class="nm">{name or short(tool)}</span>{pill}</div>'
             f'<div class="im" style="height:{ih:.0f}px">{inner}</div></div></div>'), h
@@ -179,9 +179,9 @@ def build():
                        "A pop-punk song, a medieval Cyclops comedy, and my dogs telling a joke.", S + 4.3,
                        '<small>DISCOVERY 01</small><b>Prompting is really creative direction.</b>'
                        '<p><em>“More words didn\'t necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p>')
-    c1, h1 = shot("openart", "openart", 860, 110, 990, S + .8, dx=-40, dy=10, rot=1)
-    c2, _ = shot("suno", "suno", 880, 110 + h1 + 30, 470, S + 1.25, anim="a-b", dx=30, dy=-20, rot=-2, z=2)
-    c3, _ = shot("hedra", "obi", 1575, 110 + h1 + 14, 255, S + 1.7, dx=-20, dy=-30, rot=3, z=3)
+    c1, h1 = shot("openart", "openart", 860, 110, 990, S + .8, dx=-40, dy=10)
+    c2, _ = shot("suno", "suno", 880, 110 + h1 + 30, 470, S + 1.25, anim="a-b", dx=30, dy=-20, z=2)
+    c3, _ = shot("hedra", "obi", 1575, 110 + h1 + 14, 255, S + 1.7, dx=-20, dy=-30, z=3)
     cards = c1 + c2 + c3
     body.append(scene(X[1], X[2], "kc", txt + cards, cz=1.05, ox="70%", oy="50%"))
     body.append(wipe(W[2], ["var(--pink)", "var(--create)", "var(--yellow)"]))
@@ -200,7 +200,7 @@ def build():
     gw = 990 - PAD * 2
     gh = 2 * ((gw - 12) / 2 / I["d_oil"][1]) + 12
     grid, _ = tc("firefly", 860, 100, 990, S + .7, f'<div class="dgrid">{tiles}</div>', gh, dx=-20, dy=10)
-    napkin, _ = shot("napkin", "napkin", 1575, 610, 270, S + 3.7, anim="a-b", dy=-10, rot=4, z=3)
+    napkin, _ = shot("napkin", "napkin", 1575, 610, 270, S + 3.7, anim="a-b", dy=-10, z=3)
     stamp = f'<div class="stamp" style="--d:{f(S + 4.3)};left:1215px;top:905px;z-index:4">Lost the nuance</div>'
     body.append(scene(X[2], X[3], "kl", txt + grid + napkin + stamp, cz=1.05, ox="75%", oy="35%"))
     body.append(wipe(W[3], ["var(--yellow)", "var(--build)", "var(--learn)"]))
@@ -248,7 +248,7 @@ def build():
               f'<div class="down a-up" style="--d:{f(S + 2.9)}">↓ Matched it to ↓</div>'
               f'<div class="ph" style="height:{ph:.0f}px;animation:wipeD 1.1s {f(S + 3.2)} var(--expo) both"><img src="{psrc}" alt=""></div>'
               f'<p class="pcap a-up" style="--d:{f(S + 3.8)}"><b>Dawn—Hunter with Dog</b>, Henri Joseph Harpignies, 1882</p></div>')
-    syv, _ = tc("syv", 1385, 110, 460, S + 2.0, syv_in, 16 + dh + 52 + ph + 62, anim="a-b", dy=-20, rot=1.5, name="Share Your View")
+    syv, _ = tc("syv", 1385, 110, 460, S + 2.0, syv_in, 16 + dh + 52 + ph + 62, anim="a-b", dy=-20, name="Share Your View")
     body.append(scene(X[4], X[5], "ko", txt + todo + syv, cz=1.05, ox="70%", oy="40%"))
     body.append(wipe(W[5], ["var(--mint)", "var(--pink)", "var(--learn)"]))
 
