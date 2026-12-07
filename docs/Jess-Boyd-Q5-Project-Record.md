@@ -273,6 +273,7 @@ This document only reports what happened in our conversation and what is in the 
 | 24 | Dec 7 | Video: removed the large 01–04 chapter numbers; the "Chapter N · Weeks" tag still carries the numbering | You found the big numbers odd; they repeated the chapter tag and were cropped at the bottom edge |
 | 25 | Dec 7 | Dashboard: removed the divider lines under the header, above each section heading, and above the footer (comparison-table row lines and outlined chips/buttons kept) | Your request |
 | 26 | Dec 7 | Infographic: removed the divider lines under the header and above the footer | Your request, so all three pieces match |
+| 27 | Dec 7 | Dashboard: "Watch what I made" Loom players added from your journals: Suno (2 favorite results), OpenArt (first attempt; additional attempts), Hedra (chicken joke with Obi and Penny), and the Dragon Air project (Rosebud parts 1–2, Astrocade). Each has an Open in Loom fallback; card players load only when the card is opened. **Not verified:** playback, since Loom is blocked from this environment, and the recordings must be shared so anyone with the link can view | Your request to let people see what you actually created |
 
 ---
 

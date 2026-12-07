@@ -180,6 +180,18 @@ blockquote::before{content:"“";display:block;font-size:46px;line-height:.6;mar
 .cmp td:first-child{font-weight:600}
 .project blockquote{--soft:var(--pc)}
 .p-links{display:flex;flex-wrap:wrap;gap:8px}
+.clips{margin-top:30px}
+.clips h4{margin:0 0 14px}
+.clip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.clip-grid.n1{grid-template-columns:minmax(0,1fr);max-width:760px}
+.clip-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clip{margin:0}
+.clip-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#141414}
+.clip-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clip figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font-size:15px;color:var(--body)}
+.clip figcaption a{font-family:var(--display);font-weight:600;color:var(--ink);white-space:nowrap}
+.p-clips{padding:0 30px 32px}
+.p-clips .clips{margin-top:0}
 .p-links a{font-family:var(--display);font-weight:600;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 16px;border-radius:14px}
 .p-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
 .p-gallery.g2{grid-template-columns:1fr}
@@ -215,6 +227,7 @@ dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border
 
 /* tablet */
 @media (max-width:1080px){
+  .clip-grid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
   .detail-grid,.p-body{grid-template-columns:1fr}
@@ -223,6 +236,8 @@ dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border
 }
 /* mobile: stacked cards + bottom tab bar */
 @media (max-width:760px){
+  .clip-grid,.clip-grid.n3{grid-template-columns:minmax(0,1fr)}
+  .p-clips{padding:0 20px 24px}
   .wrap{padding:0 18px}
   html{scroll-padding-top:20px}
   body{padding-bottom:84px}
@@ -363,6 +378,7 @@ dialog button{position:fixed;top:16px;right:20px;background:#fff;border:0;border
     card.classList.toggle('open',open);
     card.querySelector('.card-head').setAttribute('aria-expanded',open);
     card.querySelector('.detail').hidden=!open;
+    if(open) card.querySelectorAll('iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src');});
   }
   cards.forEach(c=>c.querySelector('.card-head').addEventListener('click',()=>{
     const open=!c.classList.contains('open'); setOpen(c,open);

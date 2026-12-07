@@ -80,6 +80,17 @@ def short_name(t):
     return t["name"].replace(" (Summary.com)", "")
 
 
+def clips(items, lazy_attr="data-src"):
+    """Loom players for recordings from the journals. Each has an 'Open in Loom' fallback link."""
+    if not items:
+        return ""
+    out = []
+    for label, lid in items:
+        out.append(f'''<figure class="clip"><div class="clip-frame"><iframe {lazy_attr}="https://www.loom.com/embed/{lid}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" title="{esc(label)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+  <figcaption><span>{label}</span><a href="https://www.loom.com/share/{lid}" target="_blank" rel="noopener">Open in Loom ↗</a></figcaption></figure>''')
+    return f'<div class="clips"><h4>Watch what I made</h4><div class="clip-grid n{len(items)}">{"".join(out)}</div></div>'
+
+
 def tool_card(t):
     c = CATEGORIES[t["cat"]]
     fav = '<span class="tag">★ Favorite</span>' if t.get("fav") else ""
@@ -109,6 +120,7 @@ def tool_card(t):
       </div>
       <div class="col-shots">{shots}</div>
     </div>
+    {clips(t.get("clips"))}
   </div>
 </article>'''
 
@@ -158,6 +170,7 @@ def project(p, i):
     </div>
     <div class="p-gallery g{len(p["imgs"])}">{shots}</div>
   </div>
+  {('<div class="p-clips">' + clips(p.get("clips"), "src") + '</div>') if p.get("clips") else ""}
 </article>'''
 
 
