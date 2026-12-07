@@ -268,6 +268,7 @@ This document only reports what happened in our conversation and what is in the 
 | 19 | Dec 7 | Background changed from warm off-white #F3F1EC to near-white #F8F8F6 in all three pieces; warm grays neutralized | Your request for a slightly more white look; you approved the result |
 | 20 | Dec 7 | Accuracy fixes: Takeaway 02 ("My own judgment is what caught them"; Firefly "didn't always keep the style"); Astrocade "art and music I preferred"; LEGO visual-references cause corrected; MeshyAI quote completed; infographic Judgment line; video badge "Less obviously AI" (no quotation marks) and checklist "Finish my AI journals" | The accuracy audit against your journals found these lines overstated or misquoted them; you approved fixes 1–7 and 11, kept Rosebud in Takeaway 01 and the course name as is |
 | 21 | Dec 7 | Video: removed all drop shadows; every card and stamp now sits straight (no tilted cards, no rotation in entrance animations); the slanted wipe bars between scenes were kept at your request | Your request: no drop shadows, no off-angled image cards or graphics |
+| 22 | Dec 7 | Infographic Weeks 6–9 text changed to "Polished output still missed important details."; the four "how I'll use AI" titles now match the dashboard word for word in all three pieces (the video now shows all four); very light soft shadows added back to the video's cards, discovery box, stamp, and tabs | Consistency check after the edits; you approved fixes 1 and 2, kept the dashboard shadows, and asked for very light shadows in the video |
 
 ---
 

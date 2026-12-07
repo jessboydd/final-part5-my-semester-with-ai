@@ -255,8 +255,8 @@ def build():
     # ---------- 7. Outro ----------
     S = X[5]
     h2, t = kin("Next: as a UX/UI designer, | I'll use AI to…", S + .15, .07)
-    bars = "".join(f'<div style="--d:{f(t + .2 + i * .3)};--c:{c}">{x}</div>' for i, (x, c) in enumerate(
-        [("Prototype earlier, not just faster.", "var(--pink)"), ("Keep the creative direction my own.", "var(--yellow)"), ("Design for different levels of support.", "var(--mint)")]))
+    bars = "".join(f'<div style="--d:{f(t + .2 + i * .25)};--c:{c}">{x}</div>' for i, (x, c) in enumerate(
+        [("Prototype earlier, not just faster", "var(--pink)"), ("Keep the creative direction", "var(--yellow)"), ("Check against the source", "var(--build)"), ("Design for different levels of support", "var(--mint)")]))
     c1, t2 = kin("Generating something isn't the same | as knowing how to | *create something good.*", S + 3.9, .09)
     body.append(scene(X[5], END + 1, "",
                       f'<div class="part" style="--o:{f(S + 3.3)}"><div class="ahead"><h2>{h2}</h2><div class="bars">{bars}</div></div></div>'

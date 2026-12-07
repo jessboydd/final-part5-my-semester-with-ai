@@ -66,13 +66,13 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .tag{display:inline-block;font-size:21px;font-weight:600;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff;margin-bottom:24px;transform-origin:left;animation:popIn .6s var(--d) var(--spring) both}
 .title{font-size:92px;font-weight:700;line-height:.94;letter-spacing:-4.5px}
 .sub{font-size:27px;line-height:1.4;color:var(--body);margin-top:22px;max-width:640px}
-.disc{position:relative;margin-top:34px;background:#fff;border-radius:28px;padding:26px 30px;z-index:2}
+.disc{position:relative;margin-top:34px;background:#fff;border-radius:28px;padding:26px 30px;box-shadow:0 12px 32px rgba(20,20,20,.05);z-index:2}
 .disc small{display:inline-block;font-family:var(--d);font-size:15px;font-weight:600;letter-spacing:1px;padding:4px 12px;border-radius:999px;background:var(--k);color:var(--kf);margin-bottom:10px}
 .disc b{display:block;font-size:36px;line-height:1.06;font-weight:600;letter-spacing:-1.2px}
 .disc p{font-size:20px;line-height:1.45;color:var(--body);margin-top:12px}
 .disc p em{font-style:normal;font-weight:600;color:var(--ink)}
 .pos{position:absolute;animation:drift var(--len) var(--s) linear both}
-.card{width:100%;height:100%;border-radius:26px;overflow:hidden;background:#1a1a1a;position:relative}
+.card{width:100%;height:100%;border-radius:26px;overflow:hidden;background:#1a1a1a;box-shadow:0 16px 40px rgba(20,20,20,.07);position:relative}
 .card img{width:100%;height:100%;object-fit:contain;display:block}
 .label{position:absolute;left:14px;bottom:14px;background:rgba(20,20,20,.8);color:#fff;font-family:var(--d);font-size:19px;font-weight:600;padding:8px 16px;border-radius:999px;z-index:3}
 .label span{color:var(--pink)}
@@ -107,7 +107,7 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .dimmer{position:absolute;inset:0;background:var(--bg);opacity:0;animation:dimIn .6s var(--d) ease both}
 @keyframes dimIn{to{opacity:.68}}
 .badge{position:absolute;right:14px;top:14px;background:var(--green);color:#fff;font-family:var(--d);font-size:20px;font-weight:600;padding:9px 16px;border-radius:999px;z-index:3;animation:popIn .6s var(--d) var(--spring) both}
-.stamp{position:absolute;font-family:var(--d);font-size:40px;font-weight:700;color:#fff;background:var(--red);border-radius:20px;padding:16px 28px;animation:slam .55s var(--d) var(--expo) both;}
+.stamp{position:absolute;font-family:var(--d);font-size:40px;font-weight:700;color:#fff;background:var(--red);border-radius:20px;padding:16px 28px;animation:slam .55s var(--d) var(--expo) both;box-shadow:0 10px 24px rgba(229,72,77,.14)}
 
 .morph{position:absolute;inset:0;z-index:4;animation:circ 1.2s var(--d) var(--expo) both}
 .part{position:absolute;inset:0;animation:out .5s var(--o) ease-in both}
@@ -143,7 +143,7 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 
 /* ===== tool cards: every screenshot sits in its tool's colored card, like the dashboard ===== */
 .tc{position:relative;width:100%;background:var(--k);color:var(--kf);border-radius:30px;padding:12px;
-  }
+  box-shadow:0 24px 50px -24px rgba(20,20,20,.16),0 6px 16px rgba(20,20,20,.04)}
 .tc .hd{height:62px;display:flex;align-items:center;gap:12px;padding:0 8px 10px}
 .tc .wk{font-family:var(--d);font-size:16px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);white-space:nowrap}
 .tc .nm{font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.8px;white-space:nowrap}
@@ -166,7 +166,7 @@ b,h1,h2,h3,h4,.title,.tag,.d{font-family:var(--d)}
 .stack{position:absolute;left:360px;top:150px;width:1200px;animation:pan 2.9s .35s cubic-bezier(.65,0,.35,1) both}
 @keyframes pan{to{translate:0 -2510px}}
 .tab{position:absolute;left:0;width:1200px;height:280px;border-radius:44px;background:var(--k);color:var(--kf);padding:34px 48px;
-  animation:tabIn .8s var(--d) var(--expo) both}
+  box-shadow:0 -10px 30px rgba(20,20,20,.06);animation:tabIn .8s var(--d) var(--expo) both}
 @keyframes tabIn{from{opacity:0;transform:translateY(460px)}to{opacity:1;transform:none}}
 .tab .r1{display:flex;justify-content:space-between;font-size:28px;font-weight:500;padding-right:130px}
 .tab b{display:block;font-size:80px;font-weight:700;letter-spacing:-3.2px;line-height:1;margin-top:12px}

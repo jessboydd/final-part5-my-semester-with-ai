@@ -36,7 +36,7 @@ AP_COLORS = ["#FFA3E0", "#FFC845", "#A6E8C8", "#C9B6FF"]
 
 STAGES = [
     ("Weeks 2–5", "Making things for the first time", "Songs, videos, and talking dogs. Results improved when my brief got clearer, not longer."),
-    ("Weeks 6–9", "Testing AI against real work", "Voice, scheduling, visuals, and art. Polished output still missed details only I would notice."),
+    ("Weeks 6–9", "Testing AI against real work", "Voice, scheduling, visuals, and art. Polished output still missed important details."),
     ("Weeks 10–12", "Building and comparing", "3D models and games. The same prompt in two tools showed how much I value making changes myself."),
     ("Weeks 13–15", "AI for everyday life", "Research, to-do lists, and dinner. The most helpful tools took effort away instead of adding it."),
 ]
@@ -74,7 +74,7 @@ TAKEAWAYS = [
     ("hand", "Control", "The best tools let me make changes myself instead of re-explaining to AI."),
 ]
 
-APPLY = ["Prototype earlier, not just faster", "Keep the creative direction", "Check output against the source", "Design for different levels of support"]
+APPLY = ["Prototype earlier, not just faster", "Keep the creative direction", "Check against the source", "Design for different levels of support"]
 
 
 def build():
