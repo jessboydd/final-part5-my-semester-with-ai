@@ -70,7 +70,7 @@ TOOLS = [
 
 TAKEAWAYS = [
     ("compass", "Direction", "AI is most helpful when I already have a direction. Prompting is creative direction."),
-    ("eye", "Judgment", "Polished results can still be incomplete. My design eye is what caught what AI missed."),
+    ("eye", "Judgment", "Polished results can still be incomplete. It still takes human judgment to catch what's missing."),
     ("hand", "Control", "The best tools let me make changes myself instead of re-explaining to AI."),
 ]
 

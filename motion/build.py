@@ -194,7 +194,7 @@ def build():
     dg = [("d_oil", "Oil painting", False), ("d_mixed", "Mixed media", True), ("d_screen", "Screen print", True), ("d_pencil", "Colored pencil", False)]
     tiles = ""
     for i, (k, lab, keep) in enumerate(dg):
-        over = (f'<div class="badge" style="--d:{f(S + 2.7 + i * .1)}">✓ Less “AI-looking”</div>' if keep
+        over = (f'<div class="badge" style="--d:{f(S + 2.7 + i * .1)}">✓ Less obviously AI</div>' if keep
                 else f'<div class="dimmer" style="--d:{f(S + 2.5)}"></div>')
         tiles += f'<div class="dg a-flip" style="--d:{f(S + 1.0 + i * .17)}"><img src="{I[k][0]}" alt="">{over}<div class="label">{lab}</div></div>'
     gw = 990 - PAD * 2
@@ -236,7 +236,7 @@ def build():
     txt = chapter_text(S, 4, "Chapter 4 · Weeks 13–15", "AI for | everyday life",
                        "Turning a brain dump into tasks, and using AI to <b>discover</b> art instead of generating it.", S + 4.5,
                        '<p style="margin:0;font-size:24px"><em>“What if we put more thought into how AI could help people with things they struggle with</em> in their everyday lives?” — Goblin Tools, Week 14</p>')
-    items = ["Finish my last two AI journals", "Get the leadership forum polls ready", "Pick up my dog's medicine", "Put up the Christmas tree", "Call my mom to check in"]
+    items = ["Finish my AI journals", "Get the leadership forum polls ready", "Pick up my dog's medicine", "Put up the Christmas tree", "Call my mom to check in"]
     lis = "".join(f'<li><i style="--d:{f(S + 1.6 + i * .32)}"></i><span style="--d:{f(S + 1.6 + i * .32)}">{x}</span></li>' for i, x in enumerate(items))
     todo_in = f'<div class="todo"><h4>Compiler</h4><h3>My brain dump → tasks</h3><ul>{lis}</ul></div>'
     todo, _ = tc("goblin", 860, 140, 470, S + .8, todo_in, 430, dy=-15)
