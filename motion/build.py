@@ -156,13 +156,7 @@ def build():
     l2, t = kin("*14 AI tools.*", 4.1, .12)
     counts = {k: sum(1 for x in JT if x["cat"] == k) for k in K}
     cats = "".join(f'<span class="cat {K[k]}" style="--d:{f(5.15 + i * .1)}">{CATEGORIES[k]["label"]} <em>{n}</em></span>' for i, (k, n) in enumerate(counts.items()))
-    shapes = (f'<div class="pos" style="right:110px;top:170px;width:360px;height:360px;--dx:-30px;--dy:20px">'
-              f'<div class="a-pop" style="--d:3.75s;width:100%;height:100%;border-radius:50%;background:var(--learn)"></div></div>'
-              f'<div class="pos" style="right:330px;top:420px;width:200px;height:200px;--dx:30px;--dy:-10px">'
-              f'<div class="a-pop" style="--d:3.95s;width:100%;height:100%;border-radius:0 0 200px 0;background:var(--yellow)"></div></div>'
-              f'<div class="pos" style="right:120px;top:580px;width:240px;height:80px;--dx:-40px">'
-              f'<div class="a-pop" style="--d:4.15s;width:100%;height:100%;border-radius:80px;background:var(--pink)"></div></div>')
-    body.append(scene(0, X[0], "", stack + shapes +
+    body.append(scene(0, X[0], "", stack +
                       f'<div class="intro"><div class="eb">{eb}</div><h1>{l1}</h1><h1>{l2}</h1>'
                       f'<p class="a-up" style="--d:4.85s">One semester of hands-on experiments, documented in my AI Journal.</p>'
                       f'<div class="cats">{cats}</div></div>', cz=1.03, ox="20%", oy="40%"))
