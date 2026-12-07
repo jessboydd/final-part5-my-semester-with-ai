@@ -49,7 +49,7 @@ This document only reports what happened in our conversation and what is in the 
 
 | Requirement | Status | Evidence / notes |
 |---|---|---|
-| One high-resolution PNG or PDF | ✅ Complete & tested | Both exist. PNG: 3240 × 6216 px (2.5 MB). PDF: 1 page (0.38 MB) |
+| One high-resolution PNG or PDF | ✅ Complete & tested | Both exist. PNG: 3240 × 6276 px (2.5 MB). PDF: 1 page (0.38 MB) |
 | At least 6 AI tools | ✅ Complete | Google NotebookLM, OpenArt, Napkin AI, MeshyAI, Astrocade AI, Goblin Tools |
 | A specific insight, strength, limitation or lesson for each tool | ✅ Complete | Every tool has "What I made", "Best at" and "Fell short" |
 | Meaningful visual elements | ✅ Complete | 4-stage evolution blocks with arrows, color-coded category cards, your screenshots, ✓/✗ markers, 3 lesson blocks, apply strip |
@@ -60,14 +60,14 @@ This document only reports what happened in our conversation and what is in the 
 
 | Requirement | Status | Evidence / notes |
 |---|---|---|
-| MP4, about 30–60 seconds | ✅ Complete & tested | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4`: **59.5 s**, H.264, 1920×1080, 30 fps, 19.3 MB. Measured with ffprobe. It is 0.5 s under the 60 s limit |
+| MP4, about 30–60 seconds | ✅ Complete & tested | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4`: **59.5 s**, H.264, 1920×1080, 30 fps, 18.4 MB. Measured with ffprobe. It is 0.5 s under the 60 s limit |
 | At least 3 discoveries, milestones or lessons | ✅ Complete | Discovery 01 (prompting is creative direction), Discovery 02 (generating vs. creating), Discovery 03 (the best tools let me make changes myself), plus the Goblin Tools quote in Chapter 4 |
 | Actual screenshots and visual evidence | ✅ Complete | Every image comes from your journals: Suno, OpenArt, Hedra, four Firefly dragons, Napkin, MeshyAI linocut and 3D model, Rosebud, Astrocade, your dog photo and the Harpignies match |
-| Animated elements | ✅ Complete | Kinetic word-by-word type, three-bar color wipes between scenes, continuous camera zoom and drift, cards flipping in, the "Lost the nuance" stamp slam, a circle reveal from linocut to 3D, a zoom into Astrocade's sliders, a checklist ticking off, a highlight sweep |
+| Animated elements | ✅ Complete | Kinetic word-by-word type, three-bar color wipes between scenes, continuous camera zoom and drift, cards rising into place, the "Lost the nuance" stamp slam, a circle reveal from linocut to 3D, a zoom into Astrocade's sliders, a checklist ticking off, a highlight sweep |
 | Clear narrative progression | ✅ Complete | Intro (14 week tabs) → timeline → Chapters 1–4 by phase → "Next" → closing line |
-| Concluding takeaway | ✅ Complete | "Next: as a UX/UI designer, I'll use AI to…" (3 points), then "Generating something isn't the same as knowing how to create something good." |
-| Not static slides with basic transitions | ☑️ Complete, not yet verified | Rebuilt twice after your feedback (see §6). **You haven't reviewed draft 3 yet** |
-| Plays correctly | 🟡 Partially complete | File properties checked (H.264, yuv420p, BT.709 tags, faststart, 59.5 s). Still frames from every scene were reviewed. **Not done:** a full start-to-finish playback check. No audio track; you said you may add music later |
+| Concluding takeaway | ✅ Complete | "Next: as a UX/UI designer, I'll use AI to…" (4 points, matching the dashboard and infographic), then "Generating something isn't the same as knowing how to create something good." |
+| Not static slides with basic transitions | ☑️ Complete, not yet verified | Rebuilt twice after your feedback, then refined through Dec 7 (see §6, rows 14–24). **Your final watch-through is still open** |
+| Plays correctly | ☑️ Complete, not yet verified | File properties checked (H.264, yuv420p, BT.709 tags, faststart, 59.5 s). The whole file was decoded with ffmpeg: all 1,785 frames decode with no errors. Still frames from every scene were reviewed. **Your own start-to-finish watch is still open.** No audio track; you said you may add music later |
 
 ### 1e. Artifact 4: Loom Walkthrough (3–5 min)
 
@@ -128,7 +128,7 @@ This document only reports what happened in our conversation and what is in the 
 - **"Six tools, compared":** colored cards with a screenshot, "What I made", "Best at" and "Fell short".
 - **Lessons and closing:** three lesson blocks (Direction, Judgment, Control), the "Where I'll apply it" strip and the closing line.
 
-### Motion graphic: My AI Journey in Motion (draft 3)
+### Motion graphic: My AI Journey in Motion (final render, Dec 7)
 - 59.5 s, 1080p, 30 fps, no audio. Rendered at 2× resolution and scaled down for sharpness.
 - **Intro:** the 14 week cards stack up like the dashboard's mobile view while the camera pans from Week 2 to Week 15. The stack slides off, then "14 weeks. 14 AI tools." lands with category counts (Create 5, Learn & Think 3, Organize 2, Build & Discover 4). The decorative shapes were removed at your request.
 - **Timeline:** the line draws, the 14 week dots pop in, and the four phase cards drop in.
@@ -290,7 +290,7 @@ This document only reports what happened in our conversation and what is in the 
 | Visit-site links: format | Checked all 14 | ✅ All https, all open in a new tab |
 | Images embedded | Checked for external sources and broken images | ✅ No external image sources; 0 broken images |
 | Mobile horizontal scroll | Measured page width at 390px | ✅ 390 (no sideways scroll) |
-| Infographic export | Checked file dimensions and pages | ✅ PNG 3240×6216; PDF 1 page |
+| Infographic export | Checked file dimensions and pages | ✅ PNG 3240×6276; PDF 1 page |
 | Video file | ffprobe | ✅ H.264, 1920×1080, 30 fps, 59.5 s, yuv420p, BT.709, no audio track |
 | Video content | Still frames from every scene, reviewed before each render | ✅ Reviewed for each draft; overlaps fixed (below) |
 | Video background color | Measured a pixel in an empty corner | ✅ (242,240,236) vs. the site's (243,241,236): not visibly different |
@@ -324,7 +324,7 @@ This document only reports what happened in our conversation and what is in the 
 |---|---|
 | The 14 tool websites load, plus the 4 supporting-tool sites | This environment's network blocks them (no response for any site). **Needs a manual click-through in a normal browser** |
 | The 5 Loom links open for viewers | Same network limit, and it depends on each recording's sharing setting |
-| Full video playback start to finish | I only reviewed still frames, never a straight-through playback. Your review of draft 3 is pending |
+| Full video playback start to finish | The full file decodes with no errors (1,785 frames) and still frames from every scene were reviewed, but no one has watched it straight through yet. Your final watch-through is pending |
 | Your wording sign-off | You said wording was "fine for now, I will look over more deeply" (see §9) |
 
 ---
@@ -340,7 +340,7 @@ This document only reports what happened in our conversation and what is in the 
 |---|---|---|
 | Dashboard | `dashboard/Jess-Boyd-AI-Tool-Explorer.html` | 6.8 MB |
 | Infographic | `infographic/Jess-Boyd-AI-Tool-Stack-Infographic.png` (and `.pdf`) | 2.5 MB / 0.38 MB |
-| Motion graphic | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4` | 19.3 MB |
+| Motion graphic | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4` | 18.4 MB |
 
 ### Supporting files
 
@@ -391,12 +391,12 @@ This document only reports what happened in our conversation and what is in the 
 
 ### Required for submission (yours)
 1. **Record the 3–5 minute Loom walkthrough** covering all five points: the dashboard demo, the infographic, playing the video, your AI workflow and one reflection.
-2. **Upload the three files plus the Loom link** to the Question 5 section of your final exam Notion document. Check that Notion accepts the file sizes: the HTML is 6.8 MB and the MP4 is 19.3 MB.
+2. **Upload the three files plus the Loom link** to the Question 5 section of your final exam Notion document. Check that Notion accepts the file sizes: the HTML is 6.8 MB and the MP4 is 18.4 MB.
 
 ### Verification still needed
 3. **Click every "Visit site ↗" link** in a normal browser and confirm each one loads: the 14 tool cards plus the 4 supporting tools (chatgpt.com, gemini.google.com, uxpilot.ai, stitch.withgoogle.com).
 4. **Open the 5 Loom links in a signed-out or private browser window** to confirm viewers can watch them. Change the sharing setting in Loom if needed.
-5. **Watch the full video** (draft 3) start to finish and confirm it plays correctly and you're happy with it. No feedback on draft 3 has been given yet.
+5. **Watch the full video** (final render, Dec 7) start to finish and confirm it plays correctly and you're happy with it.
 6. **Read through the infographic** at full size to confirm it's readable.
 
 ### Content sign-off (wording I drafted in your voice)
