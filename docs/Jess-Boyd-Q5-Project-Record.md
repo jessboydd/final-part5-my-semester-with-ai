@@ -1,6 +1,6 @@
 # My Semester with AI: Project Record (Final Exam Question 5)
 
-**Prepared:** December 7, 2026 (updated the same day after the dashboard additions in §6, rows 15–17)
+**Prepared:** December 7, 2026 (updated the same day after the dashboard changes in §6, rows 15–18)
 **Covers:** the full build conversation (December 5–7, 2026), the GitHub repository and the original assignment text.
 **Repository:** https://github.com/jessboydd/final-part5-my-semester-with-ai (public, branch `main`, latest commit `88e2a9b`; the local copy matches GitHub, so nothing is left unpushed)
 
@@ -264,6 +264,7 @@ This document only reports what happened in our conversation and what is in the 
 | 15 | Dec 7 | This project record written (review only, no project changes) | Your request before final submission |
 | 16 | Dec 7 | Dashboard: Project tags on the timeline, plus an "Also used along the way" section with 7 supporting tools | The requirements check showed the timeline didn't mark projects, and the supporting tools from your journals weren't listed |
 | 17 | Dec 7 | Dashboard: "Best for" → "I'd recommend it for" with your 14 rewritten lines | The authenticity review found the "Best for" lines were my generalizations, and two (ElevenLabs, Reclaim AI) went beyond your journal notes |
+| 18 | Dec 7 | Tool Directory intro changed from "Every description comes from my own testing, not marketing copy…" to "Each card starts with what the tool does, then what I used it for, what worked, where it fell short, and what I learned from my own testing." | The old line overclaimed: each card's "what it is" line is a neutral product description, not from your testing. You chose option A |
 
 ---
 
