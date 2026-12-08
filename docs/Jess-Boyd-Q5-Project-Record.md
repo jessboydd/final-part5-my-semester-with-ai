@@ -1,8 +1,8 @@
 # My Semester with AI: Project Record (Final Exam Question 5)
 
-**Prepared:** December 7, 2026 (updated the same day after the dashboard changes in §6, rows 15–18)
-**Covers:** the full build conversation (December 5–7, 2026), the GitHub repository and the original assignment text.
-**Repository:** https://github.com/jessboydd/final-part5-my-semester-with-ai (public, branch `main`, latest commit `88e2a9b`; the local copy matches GitHub, so nothing is left unpushed)
+**Prepared:** December 7, 2026. **Last updated:** December 8, 2026, after the final video render (all changes through §6, row 29)
+**Covers:** the full build conversation (December 5–8, 2026), the GitHub repository and the original assignment text.
+**Repository:** https://github.com/jessboydd/final-part5-my-semester-with-ai (public, branch `main`, latest commit: see the repository's main branch; the record was last updated right after video commit `428cc1d`; the local copy matches GitHub, so nothing is left unpushed)
 
 ### How to read the status labels
 
@@ -49,7 +49,7 @@ This document only reports what happened in our conversation and what is in the 
 
 | Requirement | Status | Evidence / notes |
 |---|---|---|
-| One high-resolution PNG or PDF | ✅ Complete & tested | Both exist. PNG: 3240 × 6276 px (2.5 MB). PDF: 1 page (0.38 MB) |
+| One high-resolution PNG or PDF | ✅ Complete & tested | Both exist. PNG: 3240 × 6270 px (2.5 MB). PDF: 1 page (0.38 MB) |
 | At least 6 AI tools | ✅ Complete | Google NotebookLM, OpenArt, Napkin AI, MeshyAI, Astrocade AI, Goblin Tools |
 | A specific insight, strength, limitation or lesson for each tool | ✅ Complete | Every tool has "What I made", "Best at" and "Fell short" |
 | Meaningful visual elements | ✅ Complete | 4-stage evolution blocks with arrows, color-coded category cards, your screenshots, ✓/✗ markers, 3 lesson blocks, apply strip |
@@ -60,13 +60,13 @@ This document only reports what happened in our conversation and what is in the 
 
 | Requirement | Status | Evidence / notes |
 |---|---|---|
-| MP4, about 30–60 seconds | ✅ Complete & tested | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4`: **59.5 s**, H.264, 1920×1080, 30 fps, 18.4 MB. Measured with ffprobe. It is 0.5 s under the 60 s limit |
+| MP4, about 30–60 seconds | ✅ Complete & tested | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4`: **59.5 s**, H.264, 1920×1080, 30 fps, 19.1 MB. Measured with ffprobe. It is 0.5 s under the 60 s limit |
 | At least 3 discoveries, milestones or lessons | ✅ Complete | Discovery 01 (prompting is creative direction), Discovery 02 (generating vs. creating), Discovery 03 (the best tools let me make changes myself), plus the Goblin Tools quote in Chapter 4 |
 | Actual screenshots and visual evidence | ✅ Complete | Every image comes from your journals: Suno, OpenArt, Hedra, four Firefly dragons, Napkin, MeshyAI linocut and 3D model, Rosebud, Astrocade, your dog photo and the Harpignies match |
-| Animated elements | ✅ Complete | Kinetic word-by-word type, three-bar color wipes between scenes, continuous camera zoom and drift, cards rising into place, the "Lost the nuance" stamp slam, a circle reveal from linocut to 3D, a zoom into Astrocade's sliders, a checklist ticking off, a highlight sweep |
+| Animated elements | ✅ Complete | Your real OpenArt and Astrocade clips playing inside their cards, kinetic word-by-word type, three-bar color wipes between scenes, continuous camera zoom and drift, cards rising into place, the "Lost the nuance" stamp slam, a circle reveal from linocut to 3D, a zoom into Astrocade's sliders, a checklist ticking off, a highlight sweep |
 | Clear narrative progression | ✅ Complete | Intro (14 week tabs) → timeline → Chapters 1–4 by phase → "Next" → closing line |
 | Concluding takeaway | ✅ Complete | "Next: as a UX/UI designer, I'll use AI to…" (4 points, matching the dashboard and infographic), then "Generating something isn't the same as knowing how to create something good." |
-| Not static slides with basic transitions | ☑️ Complete, not yet verified | Rebuilt twice after your feedback, then refined through Dec 7 (see §6, rows 14–24). **Your final watch-through is still open** |
+| Not static slides with basic transitions | ☑️ Complete, not yet verified | Rebuilt twice after your feedback, then refined through Dec 8 (see §6, rows 14–29), including two real video clips from your own recordings. **Your final watch-through is still open** |
 | Plays correctly | ☑️ Complete, not yet verified | File properties checked (H.264, yuv420p, BT.709 tags, faststart, 59.5 s). The whole file was decoded with ffmpeg: all 1,785 frames decode with no errors. Still frames from every scene were reviewed. **Your own start-to-finish watch is still open.** No audio track; you said you may add music later |
 
 ### 1e. Artifact 4: Loom Walkthrough (3–5 min)
@@ -114,7 +114,9 @@ This document only reports what happened in our conversation and what is in the 
   - Nano Banana Pro, Veo 3.1 Fast (inside Firefly) and MiniMax H3 (inside Hedra) link to that tool's card.
 - **"I'd recommend it for":** your own recommendation line on every tool card.
 - **Timeline:** the four phases, then 14 week cards with a milestone each. Clicking a week opens that tool. Black "Project" tags on Weeks 4 (LEGO Little Learners), 10 (Linocut → 3D), 11 and 12 (Dragon Air) jump to each project, and the legend explains the tag.
-- **Projects:** Dragon Air (with a Rosebud vs. Astrocade comparison table), MeshyAI linocut → 3D, and LEGO Little Learners, each with numbered steps, screenshots and Loom links.
+- **Projects:** Dragon Air (with a Rosebud vs. Astrocade comparison table), MeshyAI linocut → 3D, and LEGO Little Learners, each with numbered steps, screenshots and Loom links. Dragon Air also has three embedded Loom players (Rosebud parts 1–2, Astrocade).
+- **"Watch what I made":** embedded Loom players on the Suno (2), OpenArt (2) and Hedra (1) cards, loaded only when the card opens, each with an "Open in Loom ↗" fallback.
+- **Style:** near-white #F8F8F6 background; no divider lines; soft shadows kept on the nav and cards.
 - **Takeaways:** three color blocks and a closing line with a pink highlight.
 - **Looking Ahead:** four UX/UI applications.
 - **Responsive:**
@@ -128,15 +130,17 @@ This document only reports what happened in our conversation and what is in the 
 - **"Six tools, compared":** colored cards with a screenshot, "What I made", "Best at" and "Fell short".
 - **Lessons and closing:** three lesson blocks (Direction, Judgment, Control), the "Where I'll apply it" strip and the closing line.
 
-### Motion graphic: My AI Journey in Motion (final render, Dec 7)
-- 59.5 s, 1080p, 30 fps, no audio. Rendered at 2× resolution and scaled down for sharpness.
-- **Intro:** the 14 week cards stack up like the dashboard's mobile view while the camera pans from Week 2 to Week 15. The stack slides off, then "14 weeks. 14 AI tools." lands with category counts (Create 5, Learn & Think 3, Organize 2, Build & Discover 4). The decorative shapes were removed at your request.
+### Motion graphic: My AI Journey in Motion (final render, Dec 8)
+- 59.5 s, 1080p, 30 fps, no audio, 19.1 MB. Rendered at 2× resolution and scaled down for sharpness.
+- **Style:** near-white #F8F8F6 background; cards and graphics sit straight with very light shadows; slanted color wipes between scenes; no top header and no large chapter numbers (the "Chapter N · Weeks" tag carries the numbering).
+- **Intro:** the 14 week cards stack up like the dashboard's mobile view while the camera pans from Week 2 to Week 15. The stack slides off, then "14 weeks / 14 AI tools" (no periods) lands with category counts (Create 5, Learn & Think 3, Organize 2, Build & Discover 4).
 - **Timeline:** the line draws, the 14 week dots pop in, and the four phase cards drop in.
-- **Chapter 1** (Weeks 2–5): OpenArt, Suno and Hedra cards, then Discovery 01 with your Week 4 OpenArt quote.
-- **Chapter 2** (Weeks 6–9): the four Firefly dragons in one Firefly card. Oil painting and Colored pencil dim, and Mixed media and Screen print get "Less AI-looking" badges. Then the Napkin card with the "Lost the nuance" stamp, and Discovery 02.
-- **Chapter 3** (Weeks 10–12): the MeshyAI card where the linocut turns into the 3D model. Rosebud vs. Astrocade under "Same prompt". The camera zooms in on Astrocade's real Game Settings sliders, then Discovery 03 with your Week 12 quote.
-- **Chapter 4** (Weeks 13–15): the Goblin Tools card with the checklist ticking off, the Share Your View card (dog photo → "Dawn—Hunter with Dog", Henri Joseph Harpignies, 1882), and your Week 14 quote.
-- **Outro:** three "I'll use AI to…" bars, then the closing line built word by word with a pink highlight, and your signature line.
+- **Chapter 1** (Weeks 2–5): one aligned block. The OpenArt card **plays your real Cyclops clip** (eye close-up, her squint, the poke, the run; 8 s). Below it, Suno and Hedra sit side by side at equal height, with the Hedra photo cropped square on Obi and Penny. Then Discovery 01 with your Week 4 OpenArt quote.
+- **Chapter 2** (Weeks 6–9): the four Firefly dragons in one Firefly card. Oil painting and Colored pencil dim, and Mixed media and Screen print get "✓ Less obviously AI" badges. Then the Napkin card with the "Lost the nuance" stamp, and Discovery 02.
+- **Chapter 3** (Weeks 10–12): the MeshyAI card where the linocut turns into the 3D model. Rosebud vs. Astrocade under "Same prompt"; the Astrocade card **plays your real Dragon Air gameplay** (6.5 s), and the camera zooms in on its Game Settings sliders. Then Discovery 03 with your Week 12 quote.
+- **Chapter 4** (Weeks 13–15): the Goblin Tools card with the checklist ticking off ("Finish my AI journals" …), the Share Your View card (dog photo → "Dawn—Hunter with Dog", Henri Joseph Harpignies, 1882), and your Week 14 quote.
+- **Outro:** four "I'll use AI to…" bars matching the dashboard and infographic (Prototype earlier, not just faster; Keep the creative direction; Check against the source; Design for different levels of support), then the closing line built word by word with a pink highlight, and your signature line.
+- **Clip sources:** `motion/clips/openart-cyclops.mp4` (from AI_Creator_Studio_for_Video_4_Creation_Example.mp4) and `motion/clips/astrocade-gameplay.mp4` (from Astrocade Testing for My Dragon Air AI Game.mp4, 1:10–1:16), both uploaded by you on Dec 7.
 
 ### Reproducible build pipeline (in the repo)
 - `dashboard/build.py` + `content.py` + `template.html` produce the dashboard.
@@ -294,7 +298,7 @@ This document only reports what happened in our conversation and what is in the 
 | Visit-site links: format | Checked all 14 | ✅ All https, all open in a new tab |
 | Images embedded | Checked for external sources and broken images | ✅ No external image sources; 0 broken images |
 | Mobile horizontal scroll | Measured page width at 390px | ✅ 390 (no sideways scroll) |
-| Infographic export | Checked file dimensions and pages | ✅ PNG 3240×6276; PDF 1 page |
+| Infographic export | Checked file dimensions and pages | ✅ PNG 3240×6270; PDF 1 page |
 | Video file | ffprobe | ✅ H.264, 1920×1080, 30 fps, 59.5 s, yuv420p, BT.709, no audio track |
 | Video content | Still frames from every scene, reviewed before each render | ✅ Reviewed for each draft; overlaps fixed (below) |
 | Video background color | Measured a pixel in an empty corner | ✅ (242,240,236) vs. the site's (243,241,236): not visibly different |
@@ -344,7 +348,7 @@ This document only reports what happened in our conversation and what is in the 
 |---|---|---|
 | Dashboard | `dashboard/Jess-Boyd-AI-Tool-Explorer.html` | 6.8 MB |
 | Infographic | `infographic/Jess-Boyd-AI-Tool-Stack-Infographic.png` (and `.pdf`) | 2.5 MB / 0.38 MB |
-| Motion graphic | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4` | 18.4 MB |
+| Motion graphic | `motion/Jess-Boyd-AI-Journey-in-Motion.mp4` | 19.1 MB |
 
 ### Supporting files
 
@@ -356,6 +360,7 @@ This document only reports what happened in our conversation and what is in the 
 | `dashboard/build.py`, `content.py`, `template.html`, `preview-*.png` | Dashboard source and preview images |
 | `infographic/build.py`, `template.html`, `export.js`, `infographic.html` | Infographic source |
 | `motion/build.py`, `template.html`, `render.js`, `motion.html` | Motion graphic source |
+| `motion/clips/*.mp4` | Your two video clips used in the motion graphic (frames are extracted at build time into the git-ignored `motion/clips/frames/`) |
 | `style-test/` | Approved style exploration (not a deliverable) |
 
 ### Links inside the dashboard
@@ -386,6 +391,13 @@ This document only reports what happened in our conversation and what is in the 
   - Meshy: https://www.loom.com/share/141de218bf7f4636b69bbd8c2bfc8d3e
   - Google Stitch: https://www.loom.com/share/d1861531a8a246d3a6742d0f74bac448
   - UX Pilot: https://www.loom.com/share/d1acfd94a1c14da98f11530c5c2c6037
+- **Embedded Loom players ("Watch what I made"), each checked against your journals:**
+  - Suno favorite results: https://www.loom.com/share/88d3a9dd006a451f843ce77ed86df777 and https://www.loom.com/share/25a71ba5ef4142578448e648f8907dee
+  - OpenArt first attempt: https://www.loom.com/share/3caf855497d243a1af44be2a1314a16f
+  - OpenArt additional attempts: https://www.loom.com/share/31a48eeaa4e9437ca0969f769f0dbf5c
+  - Hedra chicken joke: https://www.loom.com/share/aa9e46231ea54cf7b46d5883ebc197ab
+  - Dragon Air in Rosebud, parts 1–2: https://www.loom.com/share/2d3e04a0a3da452bb1b5fa9b1d534557 and https://www.loom.com/share/6e427f34a187488fae3fd2fbe4892d06
+  - Dragon Air in Astrocade: https://www.loom.com/share/1842d88c3cfd4ad6be64a31e12800fb9
 
 **Hosted website:** none. No artifact was deployed or hosted. The assignment lists hosting as optional and says it doesn't replace the files.
 
@@ -395,12 +407,12 @@ This document only reports what happened in our conversation and what is in the 
 
 ### Required for submission (yours)
 1. **Record the 3–5 minute Loom walkthrough** covering all five points: the dashboard demo, the infographic, playing the video, your AI workflow and one reflection.
-2. **Upload the three files plus the Loom link** to the Question 5 section of your final exam Notion document. Check that Notion accepts the file sizes: the HTML is 6.8 MB and the MP4 is 18.4 MB.
+2. **Upload the three files plus the Loom link** to the Question 5 section of your final exam Notion document. Check that Notion accepts the file sizes: the HTML is 6.8 MB and the MP4 is 19.1 MB.
 
 ### Verification still needed
 3. **Click every "Visit site ↗" link** in a normal browser and confirm each one loads: the 14 tool cards plus the 4 supporting tools (chatgpt.com, gemini.google.com, uxpilot.ai, stitch.withgoogle.com).
-4. **Open the 5 Loom links in a signed-out or private browser window** to confirm viewers can watch them. Change the sharing setting in Loom if needed.
-5. **Watch the full video** (final render, Dec 7) start to finish and confirm it plays correctly and you're happy with it.
+4. **Open all 13 Loom recordings in a signed-out or private browser window** (the 5 links plus the 8 embedded players, some overlap) to confirm viewers can watch them. Set each to "anyone with the link can view" in Loom if needed. The embedded players need an internet connection.
+5. **Watch the full video** (final render, Dec 8) start to finish and confirm it plays correctly and you're happy with it.
 6. **Read through the infographic** at full size to confirm it's readable.
 
 ### Content sign-off (wording I drafted in your voice)
@@ -412,10 +424,10 @@ This document only reports what happened in our conversation and what is in the 
    - takeaway headlines
    - "Looking Ahead" text
    - video chapter subtitles and discovery headings ("Prompting is really creative direction.", "The best tools let me make changes myself.")
-   - the reworded checklist items in Chapter 4
-8. Confirm the infographic's Judgment lesson, which I wrote: "Polished results can still be incomplete. My design eye is what caught what AI missed." You were asked to confirm it; no confirmation is recorded.
+   - the reworded checklist items in Chapter 4 ("last two" was removed on Dec 7)
+8. ~~Confirm the infographic's Judgment lesson~~ Resolved Dec 7: changed to "Polished results can still be incomplete. It still takes human judgment to catch what's missing." with your approval.
 9. Confirm you're comfortable presenting the closing line "Generating something isn't the same as knowing how to create something good." as your words. It comes from your hub page's summary report and infographic rather than a weekly journal entry.
 
 ### Optional
 10. Add music to the video if you want it. You mentioned you may; it currently has no audio.
-11. Update the README: it still labels the dashboard and infographic "draft 1", though both were later redesigned. Not changed here because this was a review-only task.
+11. ~~Update the README draft labels~~ Done Dec 7.
