@@ -33,7 +33,7 @@ def img(name, box=None, width=1200, q=92):
 I = {
     "suno": img("w02-suno-workspace", width=1100),
     "openart": img("w04-openart-prompt-images", width=1726),
-    "obi": img("w05-hedra-obi-penny", width=700),
+    "obi": img("w05-hedra-obi-penny", box=(0, .265, 1, .98), width=900),  # square crop on both dogs
     "napkin": img("w08-napkin-abovebelow", width=700),
     "d_screen": img("w09-firefly-dragon-1", width=1000),
     "d_mixed": img("w09-firefly-dragon-2", width=1000),
@@ -173,8 +173,8 @@ def build():
                  f'<div class="pls"><span>{CATEGORIES[t_["cat"]]["label"]}</span>{fav}</div><i class="go">{chev}</i></div>')
     stack = f'<div class="stackwrap" style="--o:3.25s"><div class="stack">{tabs}</div></div>'
     eb, _ = kin("Fall 2026 · Development with Digital Innovation", 3.55, .04)
-    l1, t = kin("14 weeks.", 3.7, .12)
-    l2, t = kin("*14 AI tools.*", 4.1, .12)
+    l1, t = kin("14 weeks", 3.7, .12)
+    l2, t = kin("*14 AI tools*", 4.1, .12)
     counts = {k: sum(1 for x in JT if x["cat"] == k) for k in K}
     cats = "".join(f'<span class="cat {K[k]}" style="--d:{f(5.15 + i * .1)}">{CATEGORIES[k]["label"]} <em>{n}</em></span>' for i, (k, n) in enumerate(counts.items()))
     body.append(scene(0, X[0], "", stack +
@@ -202,13 +202,19 @@ def build():
                        '<p><em>“More words didn\'t necessarily mean a better result.</em> I had to get better at explaining what I actually wanted.” — OpenArt, Week 4</p>')
     # OpenArt plays Jess's actual Cyclops video (eye close-up -> poke -> run)
     oa_html, oa_ar = clip("openart-cyclops", S + 1.1)
-    c1, h1 = tc("openart", 860, 110, 990, S + .8, oa_html, (990 - PAD * 2) / oa_ar, dx=-40, dy=10)
-    row = 110 + h1 + 26
-    avail = 1000 - row - PAD * 2 - HD            # image height that still fits above the progress bar
-    sw = min(470, avail * I["suno"][1] + PAD * 2)
-    hw = min(255, avail * I["obi"][1] + PAD * 2)
-    c2, _ = shot("suno", "suno", 880, row, sw, S + 1.25, anim="a-b", dx=30, dy=-20, z=2)
-    c3, _ = shot("hedra", "obi", 1850 - hw, row, hw, S + 1.7, dx=-20, dy=-30, z=3)
+    # One block: OpenArt on top; Suno + Hedra side by side below at equal height, same total width.
+    # Solve for the width BW where the block fills y 110..1000 exactly.
+    GAP, TOP, BOT = 26, 110, 1000
+    ars = I["suno"][1] + I["obi"][1]
+    BW = ((BOT - TOP - 2 * (PAD * 2 + HD) - GAP) * ars + PAD * 4 + 20 + PAD * 2 * ars / oa_ar) / (1 + ars / oa_ar)
+    x0 = 860 + (990 - BW) / 2
+    c1, h1 = tc("openart", x0, TOP, BW, S + .8, oa_html, (BW - PAD * 2) / oa_ar, dx=-30, dy=0)
+    row = TOP + h1 + GAP
+    ih = BOT - row - PAD * 2 - HD
+    sw = ih * I["suno"][1] + PAD * 2
+    hw = ih * I["obi"][1] + PAD * 2
+    c2, _ = shot("suno", "suno", x0, row, sw, S + 1.25, anim="a-b", dx=-30, dy=0, z=2)
+    c3, _ = shot("hedra", "obi", x0 + BW - hw, row, hw, S + 1.7, anim="a-b", dx=-30, dy=0, z=3)
     cards = c1 + c2 + c3
     body.append(scene(X[1], X[2], "kc", txt + cards, cz=1.05, ox="70%", oy="50%"))
     body.append(wipe(W[2], ["var(--pink)", "var(--create)", "var(--yellow)"]))
